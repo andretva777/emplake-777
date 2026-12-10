@@ -152,7 +152,16 @@ void main() {
     });
 
     test('LaTeX', () {
-      expect(equationToLatex(pieces('(1+2)/3=1')), r'\frac{1 + 2}{3} = 1');
+      // Divisão em linha, com os parênteses que o jogador colocou.
+      expect(
+        equationToLatex(pieces('(1+2)/3=1')),
+        r'\left(1 + 2\right) / 3 = 1',
+      );
+      expect(equationToLatex(pieces('8/2=4')), r'8 / 2 = 4');
+      expect(equationToLatex(pieces('-8/2=4')), r'-8 / 2 = 4');
+      expect(equationToLatex(pieces('2^(8/4)=4')), r'{2}^{8 / 4} = 4');
+      // Lado incompleto também mostra a barra.
+      expect(equationToLatex(pieces('8/=4')), contains('/'));
       expect(equationToLatex(pieces('c8=2')), r'\sqrt[3]{8} = 2');
       expect(
         equationToLatex(pieces('|2-5|=3')),

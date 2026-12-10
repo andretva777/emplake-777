@@ -76,7 +76,7 @@ sealed class Node {
 }
 
 /// LaTeX de [n] sem os parênteses externos (quando o próprio comando LaTeX
-/// já delimita o conteúdo, como em `\sqrt{...}` ou `\frac{...}{...}`).
+/// já delimita o conteúdo, como em `\sqrt{...}` ou no expoente `^{...}`).
 String _bare(Node n) => n is Paren ? n.inner.latex() : n.latex();
 
 /// LaTeX de [n] como base de potência ou de fatorial: um número negativo
@@ -169,7 +169,9 @@ class Bin extends Node {
         Tok.plus => '${left.latex()} + ${right.latex()}',
         Tok.minus => '${left.latex()} - ${right.latex()}',
         Tok.times => '${left.latex()} \\times ${right.latex()}',
-        Tok.divide => '\\frac{${_bare(left)}}{${_bare(right)}}',
+        // Divisão em linha (`n / m`), como o jogador montou: fica mais fácil
+        // de ligar à placa do que uma fração empilhada.
+        Tok.divide => '${left.latex()} / ${right.latex()}',
         Tok.pow => '{${_base(left)}}^{${_bare(right)}}',
         _ => '',
       };
@@ -456,7 +458,7 @@ String _lenientLatex(List<Piece> pieces) {
           Tok.plus => ' + ',
           Tok.minus => ' - ',
           Tok.times => ' \\times ',
-          Tok.divide => ' \\div ',
+          Tok.divide => ' / ',
           Tok.lparen => '(',
           Tok.rparen => ')',
           Tok.sqrt => '\\surd ',
@@ -475,7 +477,7 @@ String _lenientLatex(List<Piece> pieces) {
 }
 
 /// Converte a linha de peças em LaTeX. Lados bem formados usam a árvore
-/// sintática (`\sqrt{8+1}`, `3^{1}`, `\frac{a}{b}`); lados incompletos são
+/// sintática (`\sqrt{8+1}`, `3^{1}`, `a / b`); lados incompletos são
 /// mostrados símbolo a símbolo.
 String equationToLatex(List<Piece> pieces) {
   final eq = pieces.indexWhere((p) => p is EqualsPiece);
