@@ -110,11 +110,11 @@ class BoardLayout extends StatelessWidget {
         final scheme = Theme.of(context).colorScheme;
         final width = math.min(constraints.maxWidth - 2 * pad, 620.0);
         Widget centered(Widget child) => Center(
-              child: ConstrainedBox(
-                constraints: const BoxConstraints(maxWidth: 620),
-                child: child,
-              ),
-            );
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(maxWidth: 620),
+            child: child,
+          ),
+        );
         return Column(
           children: [
             Expanded(
@@ -141,9 +141,7 @@ class BoardLayout extends StatelessWidget {
               key: footerKey,
               decoration: BoxDecoration(
                 color: scheme.surface,
-                border: Border(
-                  top: BorderSide(color: scheme.outlineVariant),
-                ),
+                border: Border(top: BorderSide(color: scheme.outlineVariant)),
               ),
               // Embaixo, folga para o botão saliente da barra de navegação.
               child: Padding(
@@ -253,37 +251,76 @@ class EquationCard extends StatelessWidget {
   final ValueChanged<int> onRemove;
   final ValueChanged<int> onCaret;
 
+  /// Espaço da linha mais perto de onde a peça arrastada aparece (não do
+  /// dedo: no toque a peça fica acima dele).
+  int? _gapFor(Offset feedbackOffset) => keys.line.currentState?.nearestGap(
+    feedbackCenterOf(pointerOf(feedbackOffset)),
+  );
+
   @override
   Widget build(BuildContext context) {
-    return Shake(
-      trigger: errorTick,
-      child: Card(
-        child: Padding(
-          padding: const EdgeInsets.fromLTRB(8, 14, 8, 12),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              EquationLine(
-                pieces: pieces,
-                caret: caret,
-                keys: keys,
-                locked: locked,
-                solved: solved,
-                unit: unit,
-                onDrop: onDrop,
-                onCancel: onCancel,
-                onRemove: onRemove,
-                onCaret: onCaret,
-              ),
-              const SizedBox(height: 10),
-              const Divider(height: 1),
-              const SizedBox(height: 10),
-              FormulaView(latex: latex, height: compact ? 52 : 64),
-            ],
-          ),
+    final scheme = Theme.of(context).colorScheme;
+
+    Widget card(bool dragOver) => Card(
+      // Mesmo formato do tema; a borda se destaca com a peça por cima.
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(20),
+        side: dragOver
+            ? BorderSide(color: scheme.tertiary, width: 2)
+            : BorderSide(color: scheme.outlineVariant),
+      ),
+      child: Padding(
+        padding: const EdgeInsets.fromLTRB(8, 14, 8, 12),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            EquationLine(
+              key: keys.line,
+              pieces: pieces,
+              caret: caret,
+              keys: keys,
+              locked: locked,
+              solved: solved,
+              unit: unit,
+              onDrop: onDrop,
+              onCancel: onCancel,
+              onRemove: onRemove,
+              onCaret: onCaret,
+            ),
+            const SizedBox(height: 10),
+            const Divider(height: 1),
+            const SizedBox(height: 10),
+            FormulaView(latex: latex, height: compact ? 52 : 64),
+          ],
         ),
       ),
     );
+
+    // O cartão inteiro (linha e fórmula) recebe a peça arrastada, que entra
+    // no espaço mais próximo: não é preciso acertar um ponto exato.
+    final Widget content = locked
+        ? card(false)
+        : DragTarget<DragPayload>(
+            onWillAcceptWithDetails: (details) {
+              keys.line.currentState?.showGap(_gapFor(details.offset));
+              return true;
+            },
+            onMove: (details) =>
+                keys.line.currentState?.showGap(_gapFor(details.offset)),
+            onLeave: (_) => keys.line.currentState?.showGap(null),
+            onAcceptWithDetails: (details) {
+              final gap = _gapFor(details.offset);
+              keys.line.currentState?.showGap(null);
+              if (gap == null) {
+                onCancel(details.data, pointerOf(details.offset));
+              } else {
+                onDrop(details.data, gap);
+              }
+            },
+            builder: (context, candidates, _) => card(candidates.isNotEmpty),
+          );
+
+    return Shake(trigger: errorTick, child: content);
   }
 }
 
@@ -297,13 +334,13 @@ class BoardFooter extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Column(
-        mainAxisSize: MainAxisSize.min,
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          FeedbackBanner(feedback: feedback, bottomGap: 8),
-          actions,
-        ],
-      );
+    mainAxisSize: MainAxisSize.min,
+    crossAxisAlignment: CrossAxisAlignment.stretch,
+    children: [
+      FeedbackBanner(feedback: feedback, bottomGap: 8),
+      actions,
+    ],
+  );
 }
 
 /// Botões de baixo: pular (ou equivalente) e verificar / próxima.
@@ -442,10 +479,10 @@ class ModePicker extends StatelessWidget {
   final ValueChanged<GameMode> onChanged;
 
   static IconData iconOf(GameMode mode) => switch (mode) {
-        GameMode.random => Icons.shuffle_rounded,
-        GameMode.specific => Icons.pin_outlined,
-        GameMode.adventure => Icons.explore_rounded,
-      };
+    GameMode.random => Icons.shuffle_rounded,
+    GameMode.specific => Icons.pin_outlined,
+    GameMode.adventure => Icons.explore_rounded,
+  };
 
   @override
   Widget build(BuildContext context) {
@@ -601,10 +638,8 @@ class FormulaView extends StatelessWidget {
                     mathStyle: MathStyle.display,
                     textScaleFactor: 1,
                     textStyle: TextStyle(fontSize: 26, color: scheme.onSurface),
-                    onErrorFallback: (error) => Text(
-                      latex,
-                      style: theme.textTheme.bodyMedium,
-                    ),
+                    onErrorFallback: (error) =>
+                        Text(latex, style: theme.textTheme.bodyMedium),
                   ),
                 ),
               ),
@@ -642,46 +677,47 @@ class FeedbackBanner extends StatelessWidget {
     String withPenalty(String text, int penalty) =>
         penalty > 0 ? '$text\n${l10n.penaltyNote(penalty)}' : text;
 
-    final (IconData icon, String text, Color background, Color foreground)? data =
-        switch (feedback) {
+    final (IconData icon, String text, Color background, Color foreground)?
+    data = switch (feedback) {
       FeedbackError(:final error, :final penalty) => (
-          Icons.error_outline_rounded,
-          withPenalty(l10n.exprError(error), penalty),
-          scheme.errorContainer,
-          scheme.onErrorContainer,
-        ),
+        Icons.error_outline_rounded,
+        withPenalty(l10n.exprError(error), penalty),
+        scheme.errorContainer,
+        scheme.onErrorContainer,
+      ),
       FeedbackNotEqual(:final left, :final right, :final penalty) => (
-          Icons.balance_rounded,
-          withPenalty(
-            l10n.notEqualMessage(formatValue(left), formatValue(right)),
-            penalty,
-          ),
-          scheme.errorContainer,
-          scheme.onErrorContainer,
+        Icons.balance_rounded,
+        withPenalty(
+          l10n.notEqualMessage(formatValue(left), formatValue(right)),
+          penalty,
         ),
+        scheme.errorContainer,
+        scheme.onErrorContainer,
+      ),
       FeedbackCorrect(:final points, :final saveFailed, :final repeated) => (
-          Icons.celebration_rounded,
-          [
-            repeated ? l10n.correctRepeated : l10n.correctMessage(points),
-            if (saveFailed) l10n.saveError,
-          ].join('\n'),
-          scheme.tertiaryContainer,
-          scheme.onTertiaryContainer,
-        ),
+        Icons.celebration_rounded,
+        [
+          repeated ? l10n.correctRepeated : l10n.correctMessage(points),
+          if (saveFailed) l10n.saveError,
+        ].join('\n'),
+        scheme.tertiaryContainer,
+        scheme.onTertiaryContainer,
+      ),
       FeedbackReward(:final coins) => (
-          Icons.paid_rounded,
-          l10n.rewardMessage(coins),
-          scheme.tertiaryContainer,
-          scheme.onTertiaryContainer,
-        ),
-      null => hint == null
-          ? null
-          : (
-              Icons.touch_app_rounded,
-              hint!,
-              scheme.surfaceContainerHighest,
-              scheme.onSurfaceVariant,
-            ),
+        Icons.paid_rounded,
+        l10n.rewardMessage(coins),
+        scheme.tertiaryContainer,
+        scheme.onTertiaryContainer,
+      ),
+      null =>
+        hint == null
+            ? null
+            : (
+                Icons.touch_app_rounded,
+                hint!,
+                scheme.surfaceContainerHighest,
+                scheme.onSurfaceVariant,
+              ),
     };
 
     return AnimatedSize(
@@ -697,8 +733,10 @@ class FeedbackBanner extends StatelessWidget {
                 child: Container(
                   margin: EdgeInsets.only(bottom: bottomGap),
                   width: double.infinity,
-                  padding:
-                      const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 14,
+                    vertical: 10,
+                  ),
                   decoration: BoxDecoration(
                     color: data.$3,
                     borderRadius: BorderRadius.circular(14),
@@ -809,8 +847,9 @@ class _CelebrationBadgeState extends State<CelebrationBadge>
               final scale = still
                   ? 1.0
                   : Curves.elasticOut.transform((t / 0.25).clamp(0.0, 1.0));
-              final opacity =
-                  still ? 1.0 : 1 - ((t - 0.85) / 0.15).clamp(0.0, 1.0);
+              final opacity = still
+                  ? 1.0
+                  : 1 - ((t - 0.85) / 0.15).clamp(0.0, 1.0);
               return Opacity(
                 opacity: opacity,
                 child: CustomPaint(
@@ -879,7 +918,8 @@ class _ConfettiPainter extends CustomPainter {
       final speed = 0.65 + (i % 5) * 0.09;
       final d = Curves.easeOutCubic.transform(t) * reach * speed;
       final fall = 60 * t * t;
-      final p = center + Offset(math.cos(angle) * d, math.sin(angle) * d + fall);
+      final p =
+          center + Offset(math.cos(angle) * d, math.sin(angle) * d + fall);
       paint.color = colors[i % colors.length].withValues(alpha: 1 - t);
       canvas.save();
       canvas.translate(p.dx, p.dy);

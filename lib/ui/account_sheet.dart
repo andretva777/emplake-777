@@ -95,10 +95,8 @@ class AccountPanel extends ConsumerWidget {
         Center(
           child: AnimatedSwitcher(
             duration: const Duration(milliseconds: 250),
-            transitionBuilder: (child, animation) => ScaleTransition(
-              scale: animation,
-              child: child,
-            ),
+            transitionBuilder: (child, animation) =>
+                ScaleTransition(scale: animation, child: child),
             child: AccountAvatar(
               key: ValueKey(selected),
               avatar: selected,
@@ -136,9 +134,9 @@ class AccountPanel extends ConsumerWidget {
         LayoutBuilder(
           builder: (context, constraints) {
             const spacing = 8.0;
-            final size = ((constraints.maxWidth - 4 * spacing) / 5 -
-                    _AvatarOption.ring)
-                .clamp(36.0, 56.0);
+            final size =
+                ((constraints.maxWidth - 4 * spacing) / 5 - _AvatarOption.ring)
+                    .clamp(36.0, 56.0);
             return Wrap(
               alignment: WrapAlignment.center,
               spacing: spacing,
@@ -219,11 +217,7 @@ class _AvatarOption extends StatelessWidget {
               child: Stack(
                 clipBehavior: Clip.none,
                 children: [
-                  AccountAvatar(
-                    avatar: avatar,
-                    fallbackText: '',
-                    size: size,
-                  ),
+                  AccountAvatar(avatar: avatar, fallbackText: '', size: size),
                   if (selected)
                     PositionedDirectional(
                       end: -4,

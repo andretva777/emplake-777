@@ -207,6 +207,8 @@ class _OperatorKey extends StatelessWidget {
     return Tooltip(
       key: globalKey,
       message: name,
+      // O nome já vai na Semantics abaixo; sem isto seria lido duas vezes.
+      excludeFromSemantics: true,
       child: Semantics(
         button: true,
         label: name,
@@ -243,11 +245,13 @@ class _LockedKey extends StatelessWidget {
     return Tooltip(
       key: globalKey,
       message: label,
+      excludeFromSemantics: true,
       child: Semantics(
         button: true,
         enabled: onTap != null,
         label: label,
         excludeSemantics: true,
+        onTap: onTap,
         child: Material(
           color: scheme.surfaceContainerHighest,
           borderRadius: BorderRadius.circular(14),

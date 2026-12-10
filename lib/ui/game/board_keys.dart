@@ -1,6 +1,7 @@
 import 'package:flutter/widgets.dart';
 
 import '../../game/tokens.dart';
+import 'equation_line.dart';
 
 /// Chaves globais das teclas e das peças de um tabuleiro, usadas para achar
 /// a posição delas na tela (animação dos operadores voltando ao teclado).
@@ -11,6 +12,11 @@ import '../../game/tokens.dart';
 class BoardKeys {
   final Map<Tok, GlobalKey> _operators = {};
   final Map<int, GlobalKey> _pieces = {};
+
+  /// Linha da equação: durante um arrasto, diz qual espaço está mais perto
+  /// da peça arrastada.
+  final GlobalKey<EquationLineState> line =
+      GlobalKey<EquationLineState>(debugLabel: 'line');
 
   /// Tecla do operador no teclado.
   GlobalKey operator(Tok tok) =>

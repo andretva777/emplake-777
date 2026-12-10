@@ -185,6 +185,76 @@ void main() {
     });
   }
 
+  group('soltar sem precisar acertar o ponto exato', () {
+    /// Ponto entre o 8 e o 1 na linha "81=31".
+    Offset gap81(WidgetTester tester) =>
+        (tester.getCenter(find.text('8')) +
+            tester.getCenter(find.text('1').first)) /
+        2;
+
+    testWidgets('no toque, vale onde a peça aparece (acima do dedo)',
+        (tester) async {
+      final c = await pumpGame(tester);
+      final key = find.byKey(OperatorTray.valueKeyFor(Tok.plus));
+      // A peça fica ~62 px acima do dedo: o jogador põe a PEÇA no espaço.
+      await drag(tester, tester.getCenter(key),
+          gap81(tester) + const Offset(0, 62));
+      expect(line(c.read(gameProvider)), '8+1=31');
+    });
+
+    testWidgets('no toque, com a peça um pouco ao lado e abaixo',
+        (tester) async {
+      final c = await pumpGame(tester);
+      final key = find.byKey(OperatorTray.valueKeyFor(Tok.plus));
+      await drag(tester, tester.getCenter(key),
+          gap81(tester) + const Offset(12, 62 + 18));
+      expect(line(c.read(gameProvider)), '8+1=31');
+    });
+
+    for (final dy in [30.0, 70.0]) {
+      testWidgets('com o mouse, ${dy.toInt()} px abaixo da linha',
+          (tester) async {
+        final c = await pumpGame(tester);
+        final key = find.byKey(OperatorTray.valueKeyFor(Tok.plus));
+        await drag(
+          tester,
+          tester.getCenter(key),
+          gap81(tester) + Offset(-6, dy),
+          kind: PointerDeviceKind.mouse,
+        );
+        expect(line(c.read(gameProvider)), '8+1=31');
+      });
+    }
+
+    testWidgets('a marca mostra o espaço escolhido durante o arrasto',
+        (tester) async {
+      await pumpGame(tester);
+      final from =
+          tester.getCenter(find.byKey(OperatorTray.valueKeyFor(Tok.plus)));
+      final gesture =
+          await tester.startGesture(from, kind: PointerDeviceKind.mouse);
+      await tester.pump(const Duration(milliseconds: 50));
+      await gesture.moveTo(from - const Offset(0, 20));
+      await tester.pump();
+      await gesture.moveTo(gap81(tester) + const Offset(0, 40));
+      await tester.pump(const Duration(milliseconds: 200));
+      // A marca aparece entre o 8 e o 1 (espaço 1).
+      EquationLineState lineState() =>
+          tester.state<EquationLineState>(find.byType(EquationLine));
+      expect(lineState().hoverGap, 1);
+      // Mais à direita, entre o = e o 3.
+      final eqTo3 = (tester.getCenter(find.text('=')) +
+              tester.getCenter(find.text('3'))) /
+          2;
+      await gesture.moveTo(eqTo3 + const Offset(0, 40));
+      await tester.pump(const Duration(milliseconds: 200));
+      expect(lineState().hoverGap, 3);
+      await gesture.up();
+      await tester.pump(const Duration(seconds: 1));
+      expect(lineState().hoverGap, isNull);
+    });
+  });
+
   testWidgets('arrastar com o mouse também funciona', (tester) async {
     final c = await pumpGame(tester);
     final key = find.byKey(OperatorTray.valueKeyFor(Tok.plus));

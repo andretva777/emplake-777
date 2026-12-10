@@ -38,11 +38,20 @@ PointerDeviceKind _lastKind = PointerDeviceKind.mouse;
 Offset _activeAnchor = _mouseAnchor;
 
 /// Estratégia de âncora dos arrastos: escolhe a âncora pelo tipo do ponteiro.
-Offset dragAnchor(Draggable<Object> draggable, BuildContext context, Offset _) =>
-    _activeAnchor = switch (_lastKind) {
-      PointerDeviceKind.mouse || PointerDeviceKind.trackpad => _mouseAnchor,
-      _ => _touchAnchor,
-    };
+Offset dragAnchor(
+  Draggable<Object> draggable,
+  BuildContext context,
+  Offset _,
+) => _activeAnchor = switch (_lastKind) {
+  PointerDeviceKind.mouse || PointerDeviceKind.trackpad => _mouseAnchor,
+  _ => _touchAnchor,
+};
+
+/// O arrasto atual é com o dedo (ou caneta), e não com o mouse.
+bool get dragIsTouch =>
+    _lastKind == PointerDeviceKind.touch ||
+    _lastKind == PointerDeviceKind.stylus ||
+    _lastKind == PointerDeviceKind.invertedStylus;
 
 /// Posição do ponteiro a partir da posição da peça arrastada.
 Offset pointerOf(Offset feedbackOffset) => feedbackOffset + _activeAnchor;
@@ -58,10 +67,8 @@ class DragPointerKind extends StatelessWidget {
   final Widget child;
 
   @override
-  Widget build(BuildContext context) => Listener(
-        onPointerDown: (event) => _lastKind = event.kind,
-        child: child,
-      );
+  Widget build(BuildContext context) =>
+      Listener(onPointerDown: (event) => _lastKind = event.kind, child: child);
 }
 
 /// Peça que acompanha o ponteiro durante o arrasto.
@@ -74,34 +81,38 @@ class DragFeedback extends StatelessWidget {
   Widget build(BuildContext context) {
     final scheme = Theme.of(context).colorScheme;
     final isEquals = payload.tok == null;
-    final foreground =
-        isEquals ? scheme.primary : scheme.onSecondaryContainer;
+    final foreground = isEquals ? scheme.primary : scheme.onSecondaryContainer;
     return Material(
       type: MaterialType.transparency,
       child: SizedBox.fromSize(
         size: kDragFeedbackSize,
         child: Transform.scale(
           scale: 1.12,
-          child: DecoratedBox(
-            decoration: BoxDecoration(
-              color: isEquals ? scheme.surface : scheme.secondaryContainer,
-              borderRadius: BorderRadius.circular(isEquals ? 26 : 14),
-              border: isEquals
-                  ? Border.all(color: foreground, width: 2.5)
-                  : null,
-              boxShadow: const [
-                BoxShadow(
-                  color: Color(0x55000000),
-                  blurRadius: 14,
-                  offset: Offset(0, 6),
+          // Um pouco transparente, para deixar ver a marca de onde a peça
+          // vai entrar.
+          child: Opacity(
+            opacity: 0.85,
+            child: DecoratedBox(
+              decoration: BoxDecoration(
+                color: isEquals ? scheme.surface : scheme.secondaryContainer,
+                borderRadius: BorderRadius.circular(isEquals ? 26 : 14),
+                border: isEquals
+                    ? Border.all(color: foreground, width: 2.5)
+                    : null,
+                boxShadow: const [
+                  BoxShadow(
+                    color: Color(0x55000000),
+                    blurRadius: 14,
+                    offset: Offset(0, 6),
+                  ),
+                ],
+              ),
+              child: Center(
+                child: Text(
+                  payload.label,
+                  textScaler: TextScaler.noScaling,
+                  style: mathStyle(context, size: 26, color: foreground),
                 ),
-              ],
-            ),
-            child: Center(
-              child: Text(
-                payload.label,
-                textScaler: TextScaler.noScaling,
-                style: mathStyle(context, size: 26, color: foreground),
               ),
             ),
           ),
