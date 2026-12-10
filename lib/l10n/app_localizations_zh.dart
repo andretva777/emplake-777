@@ -145,7 +145,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get errDivisionByZero => '除数为零。';
 
   @override
-  String get errNonIntegerDivision => '在此难度下，除法结果必须是整数。';
+  String get errNonIntegerDivision => '在此等级下，除法结果必须是整数。';
 
   @override
   String get errNegativeRoot => '负数没有实数平方根。';
@@ -161,7 +161,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String errNotAllowed(String symbol) {
-    return '此难度不允许使用运算符 $symbol。';
+    return '此等级不允许使用运算符 $symbol。';
   }
 
   @override
@@ -192,7 +192,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get retry => '重试';
 
   @override
-  String get allSolved => '你已解出此难度的所有车牌！';
+  String get allSolved => '你已解出此等级的所有车牌！';
 
   @override
   String get scoreLabel => '分数';
@@ -345,7 +345,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get helpRulesTitle => '规则';
 
   @override
-  String get helpRules => '数字不能拼接（1 和 2 不能变成 12），而且必须全部用上。只有简单难度允许结果不是整数的除法。';
+  String get helpRules => '数字不能拼接（1 和 2 不能变成 12），而且必须全部用上。只有简单等级允许结果不是整数的除法。';
 
   @override
   String get helpOrderTitle => '运算顺序';
@@ -423,7 +423,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String specificUnsolvable(String level) {
-    return '这块车牌在“$level”难度下无解。请换一个难度或另一块车牌。';
+    return '这块车牌在“$level”等级下无解。请换一个等级或另一块车牌。';
   }
 
   @override

@@ -165,6 +165,16 @@ class EquationLineState extends State<EquationLine> {
     final last = pieces.length - 1;
     final ids = {for (final p in pieces) p.id};
     _slotKeys.removeWhere((id, _) => !ids.contains(id));
+    // A equação é matemática: mesmo nos idiomas da direita para a esquerda,
+    // a linha segue a ordem da placa, como a fórmula e a balança. O cursor,
+    // o lado tocado e o encaixe do arrasto também contam da esquerda.
+    return Directionality(
+      textDirection: TextDirection.ltr,
+      child: _line(l10n, pieces, last),
+    );
+  }
+
+  Widget _line(AppLocalizations l10n, List<Piece> pieces, int last) {
     return Wrap(
       alignment: WrapAlignment.center,
       crossAxisAlignment: WrapCrossAlignment.center,
