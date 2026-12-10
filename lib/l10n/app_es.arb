@@ -100,6 +100,10 @@
   "accountSection": "Cuenta",
   "signedInAs": "Conectado como {email}",
   "signOut": "Cerrar sesión",
+  "manageAccount": "Gestionar cuenta",
+  "chooseAvatar": "Elige tu avatar",
+  "avatarLabel": "Avatar {number}",
+  "avatarSaveFailed": "No se pudo guardar en la nube. El avatar se guardó solo en este dispositivo.",
   "resetSettings": "Restaurar valores",
 
   "helpTitle": "Cómo jugar",

@@ -32,13 +32,14 @@ String lineOf(List<Piece> pieces) => pieces
     .join();
 
 /// Monta o aplicativo inteiro já logado, com repositório em memória, em
-/// português e numa tela de 900 x 1400.
+/// português e numa tela de [size] (900 x 1400 por padrão).
 Future<ProviderContainer> pumpApp(
   WidgetTester tester, {
   Map<String, Object> prefs = const {},
   FakeProgressRepository? repo,
+  Size size = const Size(900, 1400),
 }) async {
-  tester.view.physicalSize = const Size(900, 1400);
+  tester.view.physicalSize = size;
   tester.view.devicePixelRatio = 1;
   addTearDown(tester.view.reset);
   GoogleFonts.config.allowRuntimeFetching = false;

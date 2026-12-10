@@ -640,6 +640,30 @@ abstract class AppLocalizations {
   /// **'Sair'**
   String get signOut;
 
+  /// No description provided for @manageAccount.
+  ///
+  /// In pt, this message translates to:
+  /// **'Gerenciar conta'**
+  String get manageAccount;
+
+  /// No description provided for @chooseAvatar.
+  ///
+  /// In pt, this message translates to:
+  /// **'Escolha seu avatar'**
+  String get chooseAvatar;
+
+  /// No description provided for @avatarLabel.
+  ///
+  /// In pt, this message translates to:
+  /// **'Avatar {number}'**
+  String avatarLabel(int number);
+
+  /// No description provided for @avatarSaveFailed.
+  ///
+  /// In pt, this message translates to:
+  /// **'Não foi possível salvar na nuvem. O avatar ficou salvo só neste aparelho.'**
+  String get avatarSaveFailed;
+
   /// No description provided for @resetSettings.
   ///
   /// In pt, this message translates to:

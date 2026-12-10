@@ -11,7 +11,14 @@ class FakeProgressRepository implements ProgressRepository {
     this.others = const [],
     this.adventureBest = 0,
     this.writeDelay = Duration.zero,
+    this.avatar,
   }) : solved = {...?solved};
+
+  /// Avatar salvo na "nuvem".
+  String? avatar;
+
+  /// Avatares enviados a [saveAvatar], na ordem.
+  final List<String> savedAvatars = [];
 
   final Map<String, Level> solved;
 
@@ -70,8 +77,22 @@ class FakeProgressRepository implements ProgressRepository {
         name: 'Demo',
         score: score,
         solvedCount: solved.length,
+        avatar: avatar,
       ),
     ]..sort((a, b) => b.score.compareTo(a.score));
     return all.take(limit).toList();
+  }
+
+  @override
+  Future<String?> fetchAvatar() async {
+    await Future<void>.delayed(delay);
+    return avatar;
+  }
+
+  @override
+  Future<void> saveAvatar(String id) async {
+    if (failWrites) throw StateError('offline');
+    savedAvatars.add(id);
+    avatar = id;
   }
 }

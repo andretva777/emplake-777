@@ -3,10 +3,13 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:google_fonts/google_fonts.dart';
 
+import '../account/avatar.dart';
 import '../core/providers.dart';
 import '../l10n/app_localizations.dart';
 import '../settings/settings_controller.dart';
+import 'account_sheet.dart';
 import 'l10n_extensions.dart';
+import 'widgets/account_button.dart';
 import 'widgets/language_selector.dart';
 import 'widgets/page_frame.dart';
 
@@ -24,11 +27,19 @@ class SettingsPage extends ConsumerWidget {
       title: l10n.settingsTitle,
       maxWidth: 760,
       actions: [
-        TextButton.icon(
-          onPressed: controller.reset,
-          icon: const Icon(Icons.restart_alt_rounded),
-          label: Text(l10n.resetSettings),
-        ),
+        // No celular só o ícone, para sobrar espaço para o título e a conta.
+        if (MediaQuery.sizeOf(context).width < 600)
+          IconButton(
+            tooltip: l10n.resetSettings,
+            onPressed: controller.reset,
+            icon: const Icon(Icons.restart_alt_rounded),
+          )
+        else
+          TextButton.icon(
+            onPressed: controller.reset,
+            icon: const Icon(Icons.restart_alt_rounded),
+            label: Text(l10n.resetSettings),
+          ),
       ],
       child: LayoutBuilder(
         builder: (context, constraints) {
@@ -379,6 +390,7 @@ class _AccountSection extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context);
     final user = ref.watch(currentUserProvider);
+    final avatar = ref.watch(avatarProvider);
     final identity = user?.email ?? user?.displayName ?? '';
     return SectionCard(
       title: l10n.accountSection,
@@ -389,12 +401,31 @@ class _AccountSection extends ConsumerWidget {
         spacing: 12,
         runSpacing: 12,
         children: [
-          Text(l10n.signedInAs(identity)),
-          OutlinedButton.icon(
-            // O go_router redireciona para o login quando a sessão termina.
-            onPressed: () => FirebaseUIAuth.signOut(context: context),
-            icon: const Icon(Icons.logout_rounded),
-            label: Text(l10n.signOut),
+          Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              AccountAvatar(avatar: avatar, fallbackText: identity, size: 36),
+              const SizedBox(width: 12),
+              Flexible(child: Text(l10n.signedInAs(identity))),
+            ],
+          ),
+          Wrap(
+            spacing: 8,
+            runSpacing: 8,
+            children: [
+              FilledButton.tonalIcon(
+                onPressed: () => showAccountSheet(context),
+                icon: const Icon(Icons.face_rounded),
+                label: Text(l10n.manageAccount),
+              ),
+              OutlinedButton.icon(
+                // O go_router redireciona para o login quando a sessão
+                // termina.
+                onPressed: () => FirebaseUIAuth.signOut(context: context),
+                icon: const Icon(Icons.logout_rounded),
+                label: Text(l10n.signOut),
+              ),
+            ],
           ),
         ],
       ),

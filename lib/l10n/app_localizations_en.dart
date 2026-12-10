@@ -312,6 +312,21 @@ class AppLocalizationsEn extends AppLocalizations {
   String get signOut => 'Sign out';
 
   @override
+  String get manageAccount => 'Manage account';
+
+  @override
+  String get chooseAvatar => 'Choose your avatar';
+
+  @override
+  String avatarLabel(int number) {
+    return 'Avatar $number';
+  }
+
+  @override
+  String get avatarSaveFailed =>
+      'Could not save to the cloud. The avatar was saved on this device only.';
+
+  @override
   String get resetSettings => 'Restore defaults';
 
   @override

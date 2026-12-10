@@ -312,6 +312,21 @@ class AppLocalizationsPt extends AppLocalizations {
   String get signOut => 'Sair';
 
   @override
+  String get manageAccount => 'Gerenciar conta';
+
+  @override
+  String get chooseAvatar => 'Escolha seu avatar';
+
+  @override
+  String avatarLabel(int number) {
+    return 'Avatar $number';
+  }
+
+  @override
+  String get avatarSaveFailed =>
+      'Não foi possível salvar na nuvem. O avatar ficou salvo só neste aparelho.';
+
+  @override
   String get resetSettings => 'Restaurar padrões';
 
   @override

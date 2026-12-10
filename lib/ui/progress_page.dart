@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../account/avatar.dart';
 import '../core/providers.dart';
 import '../data/progress_repository.dart';
 import '../game/game_controller.dart';
@@ -8,6 +9,7 @@ import '../game/tokens.dart';
 import '../l10n/app_localizations.dart';
 import '../settings/app_theme.dart';
 import 'l10n_extensions.dart';
+import 'widgets/account_button.dart';
 import 'widgets/app_loader.dart';
 import 'widgets/page_frame.dart';
 
@@ -368,7 +370,7 @@ class _RankingCard extends StatelessWidget {
   }
 }
 
-class _RankRow extends StatelessWidget {
+class _RankRow extends ConsumerWidget {
   const _RankRow({
     required this.position,
     required this.entry,
@@ -380,7 +382,7 @@ class _RankRow extends StatelessWidget {
   final bool isMe;
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context);
     final theme = Theme.of(context);
     final scheme = theme.colorScheme;
@@ -418,6 +420,15 @@ class _RankRow extends StatelessWidget {
                   ),
           ),
           const SizedBox(width: 8),
+          AccountAvatar(
+            // O próprio jogador vê na hora o avatar que acabou de escolher.
+            avatar: isMe
+                ? ref.watch(avatarProvider) ?? AppAvatar.fromId(entry.avatar)
+                : AppAvatar.fromId(entry.avatar),
+            fallbackText: name,
+            size: 32,
+          ),
+          const SizedBox(width: 10),
           Expanded(
             child: Text(
               isMe ? '$name (${l10n.rankingYou})' : name,

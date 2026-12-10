@@ -29,11 +29,15 @@ class RankEntry {
     required this.name,
     required this.score,
     required this.solvedCount,
+    this.avatar,
   });
   final String uid;
   final String? name;
   final int score;
   final int solvedCount;
+
+  /// Identificador do avatar escolhido pelo jogador (`null` se nenhum).
+  final String? avatar;
 }
 
 /// Acesso aos dados do jogador. A interface permite trocar o Firestore por
@@ -46,12 +50,17 @@ abstract class ProgressRepository {
   /// Grava o recorde da aventura (o chamador garante que é maior que o atual).
   Future<void> saveAdventureBest(int best);
   Future<List<RankEntry>> fetchRanking({int limit = 10});
+
+  /// Avatar escolhido pelo jogador (`null` se ainda não escolheu).
+  Future<String?> fetchAvatar();
+  Future<void> saveAvatar(String id);
 }
 
 /// Implementação com Cloud Firestore.
 ///
 /// Estrutura: `users/{uid}` com os campos `name`, `score`, `skipped`,
-/// `solvedCount`, `solved` (mapa placa -> nível) e `adventureBest`.
+/// `solvedCount`, `solved` (mapa placa -> nível), `adventureBest` e
+/// `avatar`.
 class FirestoreProgressRepository implements ProgressRepository {
   FirestoreProgressRepository(this._db, this._user);
 
@@ -125,9 +134,23 @@ class FirestoreProgressRepository implements ProgressRepository {
           name: d.data()['name'] as String?,
           score: (d.data()['score'] as num?)?.toInt() ?? 0,
           solvedCount: (d.data()['solvedCount'] as num?)?.toInt() ?? 0,
+          avatar: d.data()['avatar'] as String?,
         ),
     ];
   }
+
+  @override
+  Future<String?> fetchAvatar() async {
+    final snap = await _doc.get().timeout(_timeout);
+    return snap.data()?['avatar'] as String?;
+  }
+
+  @override
+  Future<void> saveAvatar(String id) => _doc.set({
+        'name': _publicName,
+        'avatar': id,
+        'updatedAt': FieldValue.serverTimestamp(),
+      }, SetOptions(merge: true)).timeout(_timeout);
 }
 
 /// Repositório do usuário autenticado (`null` se não houver login).

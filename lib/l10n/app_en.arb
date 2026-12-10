@@ -100,6 +100,10 @@
   "accountSection": "Account",
   "signedInAs": "Signed in as {email}",
   "signOut": "Sign out",
+  "manageAccount": "Manage account",
+  "chooseAvatar": "Choose your avatar",
+  "avatarLabel": "Avatar {number}",
+  "avatarSaveFailed": "Could not save to the cloud. The avatar was saved on this device only.",
   "resetSettings": "Restore defaults",
 
   "helpTitle": "How to play",

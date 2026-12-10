@@ -1,9 +1,10 @@
 import 'package:flutter/material.dart';
 
 import '../../core/constants.dart';
+import 'account_button.dart';
 
-/// Moldura comum das páginas internas: título, ações e conteúdo centralizado
-/// com largura máxima (para telas grandes).
+/// Moldura comum das páginas internas: título, ações, o botão de conta e o
+/// conteúdo centralizado com largura máxima (para telas grandes).
 class PageFrame extends StatelessWidget {
   const PageFrame({
     super.key,
@@ -50,7 +51,10 @@ class PageFrame extends StatelessWidget {
                           ),
                         ),
                         ...actions,
-                        const SizedBox(width: 8),
+                        const SizedBox(width: 4),
+                        // Conta (avatar) sempre no canto superior.
+                        const AccountButton(),
+                        const SizedBox(width: 4),
                       ],
                     ),
                   ),
