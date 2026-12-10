@@ -3,18 +3,51 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../core/providers.dart';
 
-/// Idiomas suportados, com o país usado para a bandeira.
+/// Idiomas suportados, com o país usado para a bandeira, na ordem pedida no
+/// enunciado (nome do idioma em inglês).
 enum AppLanguage {
-  portuguese(Locale('pt'), 'BR', 'Português'),
+  arabic(Locale('ar'), 'SA', 'العربية', rtl: true),
+  bengali(Locale('bn'), 'BD', 'বাংলা'),
+  mandarin(Locale('zh'), 'CN', '中文（普通话）'),
+  german(Locale('de'), 'DE', 'Deutsch'),
   english(Locale('en'), 'US', 'English'),
-  spanish(Locale('es'), 'ES', 'Español');
+  filipino(Locale('fil'), 'PH', 'Filipino'),
+  french(Locale('fr'), 'FR', 'Français'),
+  hindi(Locale('hi'), 'IN', 'हिन्दी'),
+  indonesian(Locale('id'), 'ID', 'Bahasa Indonesia'),
+  italian(Locale('it'), 'IT', 'Italiano'),
+  javanese(Locale('jv'), 'ID', 'Basa Jawa'),
+  japanese(Locale('ja'), 'JP', '日本語'),
+  korean(Locale('ko'), 'KR', '한국어'),
+  malayalam(Locale('ml'), 'IN', 'മലയാളം'),
+  // Panjabi ocidental, escrito em shahmukhi (alfabeto árabe, da direita para
+  // a esquerda), como no Paquistão.
+  westernPanjabi(Locale('pa'), 'PK', 'پنجابی', rtl: true),
+  polish(Locale('pl'), 'PL', 'Polski'),
+  portuguese(Locale('pt'), 'BR', 'Português'),
+  russian(Locale('ru'), 'RU', 'Русский'),
+  spanish(Locale('es'), 'ES', 'Español'),
+  tamil(Locale('ta'), 'IN', 'தமிழ்'),
+  turkish(Locale('tr'), 'TR', 'Türkçe'),
+  urdu(Locale('ur'), 'PK', 'اردو', rtl: true),
+  vietnamese(Locale('vi'), 'VN', 'Tiếng Việt');
 
-  const AppLanguage(this.locale, this.countryCode, this.nativeName);
+  const AppLanguage(
+    this.locale,
+    this.countryCode,
+    this.nativeName, {
+    this.rtl = false,
+  });
   final Locale locale;
   final String countryCode;
 
   /// Nome do idioma no próprio idioma (não é traduzido de propósito).
   final String nativeName;
+
+  /// Escrito da direita para a esquerda. Para o árabe e o urdu o Flutter já
+  /// sabe disso pelo código do idioma; o panjabi ele trata como gurmukhi (da
+  /// esquerda para a direita), por isso a informação fica aqui.
+  final bool rtl;
 
   static AppLanguage? fromCode(String? code) {
     for (final l in values) {

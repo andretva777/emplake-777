@@ -20,6 +20,18 @@ Modos de jogo:
   moedas acabam; o recorde fica salvo na nuvem. As placas resolvidas aqui
   também contam para a pontuação e não voltam a ser sorteadas.
 
+Também tem:
+
+- **23 idiomas**: árabe, bengali, mandarim, alemão, inglês, filipino,
+  francês, hindi, indonésio, italiano, javanês, japonês, coreano, malaiala,
+  panjabi ocidental (shahmukhi), polonês, português, russo, espanhol, tâmil,
+  turco, urdu e vietnamita. O idioma é escolhido pela bandeira, no login ou
+  nas configurações; em árabe, urdu e panjabi ocidental o app fica da
+  direita para a esquerda.
+- **Conta**: o avatar no topo de cada página abre a conta, onde dá para
+  escolher um de 10 avatares (5 femininos e 5 masculinos) e sair. O avatar
+  fica salvo na nuvem e aparece no ranking.
+
 ## Como rodar
 
 ```bash
@@ -36,7 +48,7 @@ flutter run -d chrome -t test/demo_main.dart
 
 
 Na URL do modo demonstração dá para escolher o modo: `?mode=specific`,
-`?mode=adventure` ou `?mode=adventure&start=1`.
+`?mode=adventure` ou `?mode=adventure&start=1`; e o idioma: `?lang=ar`, `?lang=ja` etc.
 
 Testes: `flutter test`.
 
@@ -80,5 +92,5 @@ preciso configurar redirecionamentos).
 | `lib/settings` | Configurações persistidas (tema, fonte, cor, idioma, som) |
 | `lib/routing` | Rotas com go_router e retomada da última página |
 | `lib/ui` | Login, barra de navegação curva, jogo, progresso, configurações e ajuda |
-| `lib/l10n` | Traduções (pt, en, es) com flutter_localizations |
+| `lib/l10n` | Traduções dos 23 idiomas (arquivos ARB, gen-l10n e flutter_localizations) e reservas para o que os pacotes não cobrem (javanês, panjabi em shahmukhi e a tela de login) |
 | `lib/audio` | Efeitos sonoros sintetizados (opcionais, desligados por padrão) |

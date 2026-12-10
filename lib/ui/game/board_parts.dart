@@ -373,12 +373,7 @@ class BoardActions extends StatelessWidget {
           child: OutlinedButton.icon(
             onPressed: solved ? null : onSecondary,
             icon: Icon(secondaryIcon),
-            label: Text(
-              secondaryLabel,
-              maxLines: 1,
-              softWrap: false,
-              overflow: TextOverflow.fade,
-            ),
+            label: _fitted(secondaryLabel),
             style: OutlinedButton.styleFrom(
               minimumSize: const Size.fromHeight(52),
               padding: const EdgeInsets.symmetric(horizontal: 12),
@@ -393,7 +388,7 @@ class BoardActions extends StatelessWidget {
                   key: const ValueKey('next'),
                   onPressed: onNext,
                   icon: const Icon(Icons.arrow_forward_rounded),
-                  label: Text(l10n.nextPlate),
+                  label: _fitted(l10n.nextPlate),
                   style: FilledButton.styleFrom(
                     minimumSize: const Size.fromHeight(52),
                     backgroundColor: scheme.tertiary,
@@ -404,7 +399,7 @@ class BoardActions extends StatelessWidget {
                   key: const ValueKey('verify'),
                   onPressed: onCheck,
                   icon: const Icon(Icons.check_rounded),
-                  label: Text(l10n.verify),
+                  label: _fitted(l10n.verify),
                   style: FilledButton.styleFrom(
                     minimumSize: const Size.fromHeight(52),
                   ),
@@ -413,6 +408,13 @@ class BoardActions extends StatelessWidget {
       ],
     );
   }
+
+  /// Rótulo numa linha só, que encolhe em telas estreitas em vez de ser
+  /// cortado (alguns idiomas têm palavras bem mais longas).
+  static Widget _fitted(String text) => FittedBox(
+    fit: BoxFit.scaleDown,
+    child: Text(text, maxLines: 1, softWrap: false),
+  );
 }
 
 // ---------------------------------------------------------------------------
@@ -505,11 +507,15 @@ class ModePicker extends StatelessWidget {
                   ButtonSegment(
                     value: m,
                     icon: showIcons ? Icon(iconOf(m)) : null,
-                    label: Text(
-                      l10n.modeName(m),
-                      maxLines: 1,
-                      softWrap: false,
-                      overflow: TextOverflow.fade,
+                    // Nomes longos (malaiala, russo…) encolhem em vez de
+                    // serem cortados.
+                    label: FittedBox(
+                      fit: BoxFit.scaleDown,
+                      child: Text(
+                        l10n.modeName(m),
+                        maxLines: 1,
+                        softWrap: false,
+                      ),
                     ),
                   ),
               ],

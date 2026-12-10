@@ -55,7 +55,7 @@ class AppLocalizationsEs extends AppLocalizations {
       points,
       locale: localeName,
       other: '$points puntos por matrícula',
-      one: '1 punto por matrícula',
+      one: '$points punto por matrícula',
     );
     return '$_temp0';
   }
@@ -115,7 +115,7 @@ class AppLocalizationsEs extends AppLocalizations {
       points,
       locale: localeName,
       other: '¡Correcto! +$points puntos',
-      one: '¡Correcto! +1 punto',
+      one: '¡Correcto! +$points punto',
     );
     return '$_temp0';
   }
@@ -475,7 +475,7 @@ class AppLocalizationsEs extends AppLocalizations {
       count,
       locale: localeName,
       other: 'Récord: $count placas',
-      one: 'Récord: 1 placa',
+      one: 'Récord: $count placa',
       zero: 'Récord: ninguna placa',
     );
     return '$_temp0';
@@ -538,7 +538,7 @@ class AppLocalizationsEs extends AppLocalizations {
       count,
       locale: localeName,
       other: 'Resolviste $count placas.',
-      one: 'Resolviste 1 placa.',
+      one: 'Resolviste $count placa.',
       zero: 'Ninguna placa resuelta.',
     );
     return '$_temp0';

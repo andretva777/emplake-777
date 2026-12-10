@@ -55,7 +55,7 @@ class AppLocalizationsEn extends AppLocalizations {
       points,
       locale: localeName,
       other: '$points points per plate',
-      one: '1 point per plate',
+      one: '$points point per plate',
     );
     return '$_temp0';
   }
@@ -115,7 +115,7 @@ class AppLocalizationsEn extends AppLocalizations {
       points,
       locale: localeName,
       other: 'Correct! +$points points',
-      one: 'Correct! +1 point',
+      one: 'Correct! +$points point',
     );
     return '$_temp0';
   }
@@ -475,7 +475,7 @@ class AppLocalizationsEn extends AppLocalizations {
       count,
       locale: localeName,
       other: 'Best: $count plates',
-      one: 'Best: 1 plate',
+      one: 'Best: $count plate',
       zero: 'Best: no plates',
     );
     return '$_temp0';
@@ -538,7 +538,7 @@ class AppLocalizationsEn extends AppLocalizations {
       count,
       locale: localeName,
       other: 'You solved $count plates.',
-      one: 'You solved 1 plate.',
+      one: 'You solved $count plate.',
       zero: 'No plates solved.',
     );
     return '$_temp0';

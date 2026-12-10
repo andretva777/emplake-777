@@ -5,9 +5,29 @@ import 'package:flutter/widgets.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:intl/intl.dart' as intl;
 
+import 'app_localizations_ar.dart';
+import 'app_localizations_bn.dart';
+import 'app_localizations_de.dart';
 import 'app_localizations_en.dart';
 import 'app_localizations_es.dart';
+import 'app_localizations_fil.dart';
+import 'app_localizations_fr.dart';
+import 'app_localizations_hi.dart';
+import 'app_localizations_id.dart';
+import 'app_localizations_it.dart';
+import 'app_localizations_ja.dart';
+import 'app_localizations_jv.dart';
+import 'app_localizations_ko.dart';
+import 'app_localizations_ml.dart';
+import 'app_localizations_pa.dart';
+import 'app_localizations_pl.dart';
 import 'app_localizations_pt.dart';
+import 'app_localizations_ru.dart';
+import 'app_localizations_ta.dart';
+import 'app_localizations_tr.dart';
+import 'app_localizations_ur.dart';
+import 'app_localizations_vi.dart';
+import 'app_localizations_zh.dart';
 
 // ignore_for_file: type=lint
 
@@ -95,9 +115,29 @@ abstract class AppLocalizations {
 
   /// A list of this localizations delegate's supported locales.
   static const List<Locale> supportedLocales = <Locale>[
+    Locale('ar'),
+    Locale('bn'),
+    Locale('de'),
     Locale('en'),
     Locale('es'),
+    Locale('fil'),
+    Locale('fr'),
+    Locale('hi'),
+    Locale('id'),
+    Locale('it'),
+    Locale('ja'),
+    Locale('jv'),
+    Locale('ko'),
+    Locale('ml'),
+    Locale('pa'),
+    Locale('pl'),
     Locale('pt'),
+    Locale('ru'),
+    Locale('ta'),
+    Locale('tr'),
+    Locale('ur'),
+    Locale('vi'),
+    Locale('zh'),
   ];
 
   /// No description provided for @appTitle.
@@ -181,7 +221,7 @@ abstract class AppLocalizations {
   /// No description provided for @levelPoints.
   ///
   /// In pt, this message translates to:
-  /// **'{points, plural, =1{1 ponto por placa} other{{points} pontos por placa}}'**
+  /// **'{points, plural, =1{{points} ponto por placa} other{{points} pontos por placa}}'**
   String levelPoints(int points);
 
   /// No description provided for @plateCountry.
@@ -283,7 +323,7 @@ abstract class AppLocalizations {
   /// No description provided for @correctMessage.
   ///
   /// In pt, this message translates to:
-  /// **'{points, plural, =1{Correto! +1 ponto} other{Correto! +{points} pontos}}'**
+  /// **'{points, plural, =1{Correto! +{points} ponto} other{Correto! +{points} pontos}}'**
   String correctMessage(int points);
 
   /// No description provided for @notEqualMessage.
@@ -925,7 +965,7 @@ abstract class AppLocalizations {
   /// No description provided for @adventureBest.
   ///
   /// In pt, this message translates to:
-  /// **'{count, plural, =0{Recorde: nenhuma placa} =1{Recorde: 1 placa} other{Recorde: {count} placas}}'**
+  /// **'{count, plural, =0{Recorde: nenhuma placa} =1{Recorde: {count} placa} other{Recorde: {count} placas}}'**
   String adventureBest(int count);
 
   /// No description provided for @adventureLocked.
@@ -1003,7 +1043,7 @@ abstract class AppLocalizations {
   /// No description provided for @adventureOverBody.
   ///
   /// In pt, this message translates to:
-  /// **'{count, plural, =0{Nenhuma placa resolvida.} =1{Você resolveu 1 placa.} other{Você resolveu {count} placas.}}'**
+  /// **'{count, plural, =0{Nenhuma placa resolvida.} =1{Você resolveu {count} placa.} other{Você resolveu {count} placas.}}'**
   String adventureOverBody(int count);
 
   /// No description provided for @adventureNewRecord.
@@ -1047,8 +1087,31 @@ class _AppLocalizationsDelegate
   }
 
   @override
-  bool isSupported(Locale locale) =>
-      <String>['en', 'es', 'pt'].contains(locale.languageCode);
+  bool isSupported(Locale locale) => <String>[
+    'ar',
+    'bn',
+    'de',
+    'en',
+    'es',
+    'fil',
+    'fr',
+    'hi',
+    'id',
+    'it',
+    'ja',
+    'jv',
+    'ko',
+    'ml',
+    'pa',
+    'pl',
+    'pt',
+    'ru',
+    'ta',
+    'tr',
+    'ur',
+    'vi',
+    'zh',
+  ].contains(locale.languageCode);
 
   @override
   bool shouldReload(_AppLocalizationsDelegate old) => false;
@@ -1057,12 +1120,52 @@ class _AppLocalizationsDelegate
 AppLocalizations lookupAppLocalizations(Locale locale) {
   // Lookup logic when only language code is specified.
   switch (locale.languageCode) {
+    case 'ar':
+      return AppLocalizationsAr();
+    case 'bn':
+      return AppLocalizationsBn();
+    case 'de':
+      return AppLocalizationsDe();
     case 'en':
       return AppLocalizationsEn();
     case 'es':
       return AppLocalizationsEs();
+    case 'fil':
+      return AppLocalizationsFil();
+    case 'fr':
+      return AppLocalizationsFr();
+    case 'hi':
+      return AppLocalizationsHi();
+    case 'id':
+      return AppLocalizationsId();
+    case 'it':
+      return AppLocalizationsIt();
+    case 'ja':
+      return AppLocalizationsJa();
+    case 'jv':
+      return AppLocalizationsJv();
+    case 'ko':
+      return AppLocalizationsKo();
+    case 'ml':
+      return AppLocalizationsMl();
+    case 'pa':
+      return AppLocalizationsPa();
+    case 'pl':
+      return AppLocalizationsPl();
     case 'pt':
       return AppLocalizationsPt();
+    case 'ru':
+      return AppLocalizationsRu();
+    case 'ta':
+      return AppLocalizationsTa();
+    case 'tr':
+      return AppLocalizationsTr();
+    case 'ur':
+      return AppLocalizationsUr();
+    case 'vi':
+      return AppLocalizationsVi();
+    case 'zh':
+      return AppLocalizationsZh();
   }
 
   throw FlutterError(

@@ -377,7 +377,7 @@ class _LanguageSection extends StatelessWidget {
       icon: Icons.translate_rounded,
       child: const Align(
         alignment: AlignmentDirectional.centerStart,
-        child: LanguageSelector(alignment: WrapAlignment.start),
+        child: LanguageSelector(),
       ),
     );
   }

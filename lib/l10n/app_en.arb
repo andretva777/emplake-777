@@ -15,7 +15,7 @@
   "levelIntermediate": "Intermediate",
   "levelAdvanced": "Advanced",
   "levelHard": "Hard",
-  "levelPoints": "{points, plural, =1{1 point per plate} other{{points} points per plate}}",
+  "levelPoints": "{points, plural, =1{{points} point per plate} other{{points} points per plate}}",
 
   "plateCountry": "BRAZIL",
   "leftSide": "Left side",
@@ -35,7 +35,7 @@
   "soundOn": "Sound on",
   "soundOff": "Sound off",
 
-  "correctMessage": "{points, plural, =1{Correct! +1 point} other{Correct! +{points} points}}",
+  "correctMessage": "{points, plural, =1{Correct! +{points} point} other{Correct! +{points} points}}",
   "notEqualMessage": "The sides are different: {left} ≠ {right}",
   "saveError": "Could not save to the cloud. Check your connection.",
 
@@ -149,7 +149,7 @@
   "adventureIntroTitle": "Adventure mode",
   "adventureIntro": "You start with {money} coins and only + − × ÷ and parentheses. Every correct answer earns coins, and the faster you are, the bigger the prize. A wrong check costs {penalty} and skipping costs {skip}. Buy advanced operators to make it easier. If you run out of coins, the adventure is over.",
   "adventureStart": "Start adventure",
-  "adventureBest": "{count, plural, =0{Best: no plates} =1{Best: 1 plate} other{Best: {count} plates}}",
+  "adventureBest": "{count, plural, =0{Best: no plates} =1{Best: {count} plate} other{Best: {count} plates}}",
   "adventureLocked": "{name}: locked, costs {price} coins",
   "adventureBuyTitle": "Buy {symbol}?",
   "adventureBuyBody": "It costs {price} coins and stays unlocked until the end of this adventure. You have {money}.",
@@ -162,7 +162,7 @@
   "adventureGiveUpTitle": "Give up the adventure?",
   "adventureGiveUpBody": "The adventure ends now; the plates you solved count toward your best.",
   "adventureOverTitle": "Adventure over",
-  "adventureOverBody": "{count, plural, =0{No plates solved.} =1{You solved 1 plate.} other{You solved {count} plates.}}",
+  "adventureOverBody": "{count, plural, =0{No plates solved.} =1{You solved {count} plate.} other{You solved {count} plates.}}",
   "adventureNewRecord": "New best!",
   "adventureRestart": "New adventure",
   "statAdventureBest": "Adventure best",

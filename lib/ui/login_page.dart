@@ -116,7 +116,7 @@ class _LoginFooter extends StatelessWidget {
             style: theme.textTheme.labelLarge?.copyWith(color: muted),
           ),
           const SizedBox(height: 8),
-          const LanguageSelector(),
+          const Center(child: LanguageSelector()),
           const SizedBox(height: 20),
           Text(
             l10n.groupMembersTitle,

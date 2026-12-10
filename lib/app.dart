@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import 'l10n/app_localizations.dart';
+import 'l10n/fallback_localizations.dart';
 import 'routing/app_router.dart';
 import 'settings/app_theme.dart';
 import 'settings/settings_controller.dart';
@@ -27,6 +28,9 @@ class EmplakeApp extends ConsumerWidget {
       locale: settings.language?.locale,
       supportedLocales: AppLocalizations.supportedLocales,
       localizationsDelegates: [
+        // Antes dos globais: cobrem os idiomas que eles não têm (jv, pa em
+        // shahmukhi, e a tela de login em bn, fil, jv, ml, pa, ta, ur, vi).
+        ...fallbackLocalizationsDelegates,
         ...AppLocalizations.localizationsDelegates,
         FirebaseUILocalizations.delegate,
       ],

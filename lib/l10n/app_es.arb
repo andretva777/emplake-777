@@ -15,7 +15,7 @@
   "levelIntermediate": "Intermedio",
   "levelAdvanced": "Avanzado",
   "levelHard": "Difícil",
-  "levelPoints": "{points, plural, =1{1 punto por matrícula} other{{points} puntos por matrícula}}",
+  "levelPoints": "{points, plural, =1{{points} punto por matrícula} other{{points} puntos por matrícula}}",
 
   "plateCountry": "BRASIL",
   "leftSide": "Lado izquierdo",
@@ -35,7 +35,7 @@
   "soundOn": "Sonido activado",
   "soundOff": "Sonido desactivado",
 
-  "correctMessage": "{points, plural, =1{¡Correcto! +1 punto} other{¡Correcto! +{points} puntos}}",
+  "correctMessage": "{points, plural, =1{¡Correcto! +{points} punto} other{¡Correcto! +{points} puntos}}",
   "notEqualMessage": "Los lados son diferentes: {left} ≠ {right}",
   "saveError": "No se pudo guardar en la nube. Revisa la conexión.",
 
@@ -149,7 +149,7 @@
   "adventureIntroTitle": "Modo aventura",
   "adventureIntro": "Empiezas con {money} monedas y solo con + − × ÷ y paréntesis. Cada acierto da monedas, y cuanto más rápido, mayor el premio. Comprobar mal cuesta {penalty} y saltar cuesta {skip}. Compra operadores avanzados para facilitarte. Si te quedas sin monedas, la aventura termina.",
   "adventureStart": "Empezar aventura",
-  "adventureBest": "{count, plural, =0{Récord: ninguna placa} =1{Récord: 1 placa} other{Récord: {count} placas}}",
+  "adventureBest": "{count, plural, =0{Récord: ninguna placa} =1{Récord: {count} placa} other{Récord: {count} placas}}",
   "adventureLocked": "{name}: bloqueado, cuesta {price} monedas",
   "adventureBuyTitle": "¿Comprar {symbol}?",
   "adventureBuyBody": "Cuesta {price} monedas y queda desbloqueado hasta el final de esta aventura. Tienes {money}.",
@@ -162,7 +162,7 @@
   "adventureGiveUpTitle": "¿Abandonar la aventura?",
   "adventureGiveUpBody": "La aventura termina ahora; las placas resueltas cuentan para el récord.",
   "adventureOverTitle": "Fin de la aventura",
-  "adventureOverBody": "{count, plural, =0{Ninguna placa resuelta.} =1{Resolviste 1 placa.} other{Resolviste {count} placas.}}",
+  "adventureOverBody": "{count, plural, =0{Ninguna placa resuelta.} =1{Resolviste {count} placa.} other{Resolviste {count} placas.}}",
   "adventureNewRecord": "¡Nuevo récord!",
   "adventureRestart": "Nueva aventura",
   "statAdventureBest": "Récord en aventura",
