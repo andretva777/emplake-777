@@ -167,5 +167,18 @@
   "adventureRestart": "Nueva aventura",
   "statAdventureBest": "Récord en aventura",
   "helpModesTitle": "Modos",
-  "helpModes": "Aleatorio: placas sorteadas entre las que aún no resolviste. Específico: escribes la placa que quieres resolver. Aventura: empieza con monedas y los operadores básicos, gana monedas acertando, piérdelas al fallar o saltar y compra operadores avanzados; si te quedas sin monedas, fin del juego."
+  "helpModes": "Aleatorio: placas sorteadas entre las que aún no resolviste. Específico: escribes la placa que quieres resolver. Aventura: empieza con monedas y los operadores básicos, gana monedas acertando, piérdelas al fallar o saltar y compra operadores avanzados; si te quedas sin monedas, fin del juego.",
+
+  "difficultyLabel": "Dificultad de la matrícula",
+  "difficultyShort": "Matrícula",
+  "difficultyAny": "Cualquiera",
+  "difficultyEasy": "Fácil",
+  "difficultyIntermediate": "Intermedia",
+  "difficultyHard": "Difícil",
+  "difficultyVeryHard": "Muy difícil",
+  "difficultyHardest": "Extrema",
+  "difficultyBonus": "{bonus, plural, =0{sin bonificación} other{+{bonus} de bonificación}}",
+  "difficultyExhausted": "No quedan matrículas de dificultad {difficulty} con solución en el nivel {level}. Elige otra dificultad u otro nivel.",
+  "helpDifficultyTitle": "Dificultad de la matrícula",
+  "helpDifficulty": "Además del nivel, que define los operadores permitidos, cada matrícula tiene una dificultad según lo difícil que es encontrar una solución: fácil, intermedia, difícil, muy difícil o extrema. El sello junto a la matrícula muestra su dificultad y, en el modo aleatorio, puedes elegir la dificultad de las matrículas que salen. Las más difíciles valen puntos extra: +1 intermedia, +2 difícil, +3 muy difícil y +5 extrema."
 }

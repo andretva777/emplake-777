@@ -559,4 +559,51 @@ class AppLocalizationsPt extends AppLocalizations {
   @override
   String get helpModes =>
       'Aleatório: placas sorteadas entre as que você ainda não resolveu. Específico: você digita a placa que quer resolver. Aventura: comece com moedas e os operadores básicos, ganhe moedas acertando, perca errando ou pulando e compre operadores avançados; se as moedas acabarem, fim de jogo.';
+
+  @override
+  String get difficultyLabel => 'Dificuldade da placa';
+
+  @override
+  String get difficultyShort => 'Placa';
+
+  @override
+  String get difficultyAny => 'Qualquer';
+
+  @override
+  String get difficultyEasy => 'Fácil';
+
+  @override
+  String get difficultyIntermediate => 'Intermediária';
+
+  @override
+  String get difficultyHard => 'Difícil';
+
+  @override
+  String get difficultyVeryHard => 'Muito difícil';
+
+  @override
+  String get difficultyHardest => 'Extrema';
+
+  @override
+  String difficultyBonus(int bonus) {
+    String _temp0 = intl.Intl.pluralLogic(
+      bonus,
+      locale: localeName,
+      other: '+$bonus de bônus',
+      zero: 'sem bônus',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String difficultyExhausted(String difficulty, String level) {
+    return 'Não há mais placas de dificuldade $difficulty com solução no nível $level. Escolha outra dificuldade ou outro nível.';
+  }
+
+  @override
+  String get helpDifficultyTitle => 'Dificuldade da placa';
+
+  @override
+  String get helpDifficulty =>
+      'Além do nível, que define os operadores permitidos, cada placa tem uma dificuldade, conforme o quanto é difícil achar uma solução: fácil, intermediária, difícil, muito difícil ou extrema. O selo ao lado da placa mostra a dificuldade dela e, no modo aleatório, você pode escolher a dificuldade das placas sorteadas. Placas mais difíceis valem pontos a mais: +1 intermediária, +2 difícil, +3 muito difícil e +5 extrema.';
 }

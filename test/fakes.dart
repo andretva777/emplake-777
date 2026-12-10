@@ -34,7 +34,11 @@ class FakeProgressRepository implements ProgressRepository {
   final List<RankEntry> others;
   int adventureBest;
 
-  int get score => solved.values.fold(0, (sum, l) => sum + l.points);
+  /// Bônus de dificuldade somado pelas placas gravadas aqui.
+  int bonus = 0;
+
+  int get score =>
+      solved.values.fold(0, (sum, l) => sum + l.points) + bonus;
 
   @override
   Future<UserProgress> fetchProgress() async {
@@ -48,11 +52,12 @@ class FakeProgressRepository implements ProgressRepository {
   }
 
   @override
-  Future<void> markSolved(String plate, Level level) async {
+  Future<void> markSolved(String plate, Level level, int points) async {
     if (failWrites) throw StateError('offline');
     markSolvedCalls.add(plate);
     await Future<void>.delayed(writeDelay);
     solved[plate] = level;
+    bonus += points - level.points;
   }
 
   @override

@@ -10,7 +10,7 @@
   "navHelp": "帮助",
   "navSettings": "设置",
 
-  "levelLabel": "难度",
+  "levelLabel": "等级",
   "levelEasy": "简单",
   "levelIntermediate": "中等",
   "levelAdvanced": "进阶",
@@ -119,7 +119,7 @@
   "helpOrder": "* 和 / 先于 + 和 − 计算。数字前面的 √、∛ 和 − 只作用于紧跟其后的数字（或括号）：−3**2 = (−3)**2 = 9，√9! = (√9)! = 6。! 只作用于紧挨其前的数字（或括号）：2*3! = 2*(3!) = 12。用括号可以改变顺序：−(3**2) = −9。",
   "helpSkipTitle": "跳过",
   "helpSkip": "车牌太难？点击跳过可以看到一种可能的解法，并换一块车牌。已经解出的车牌不会再出现。",
-  "helpLevelsTitle": "难度",
+  "helpLevelsTitle": "等级",
   "helpKeyboardTitle": "键盘",
   "helpKeyboard": "在电脑上可以直接输入运算符：+ - *（或 x）/ ( ) ! ^（乘方）|（绝对值）、r（√）、c（∛）、[ ]（向下取整）和花括号（向上取整）。退格键删除，方向键移动光标，回车键检查等式（答对后进入下一块车牌）。",
   "opSqrt": "平方根",
@@ -167,5 +167,18 @@
   "adventureRestart": "新的冒险",
   "statAdventureBest": "冒险最佳",
   "helpModesTitle": "模式",
-  "helpModes": "随机：从你还没解出的车牌中抽取。指定：输入你想解的车牌。冒险：带着金币和基础运算符开始，答对赚金币，答错或跳过会损失金币，还可以购买进阶运算符；金币用完游戏就结束。"
+  "helpModes": "随机：从你还没解出的车牌中抽取。指定：输入你想解的车牌。冒险：带着金币和基础运算符开始，答对赚金币，答错或跳过会损失金币，还可以购买进阶运算符；金币用完游戏就结束。",
+
+  "difficultyLabel": "车牌难度",
+  "difficultyShort": "车牌",
+  "difficultyAny": "任意",
+  "difficultyEasy": "简单",
+  "difficultyIntermediate": "中等",
+  "difficultyHard": "困难",
+  "difficultyVeryHard": "非常困难",
+  "difficultyHardest": "极难",
+  "difficultyBonus": "{bonus, plural, =0{无奖励} other{奖励 +{bonus}}}",
+  "difficultyExhausted": "在{level}等级下，已没有难度为{difficulty}且有解的车牌。请选择其他难度或等级。",
+  "helpDifficultyTitle": "车牌难度",
+  "helpDifficulty": "除了决定可用运算符的等级之外，每块车牌还有一个难度，取决于找到答案有多难：简单、中等、困难、非常困难或极难。车牌旁的徽章显示它的难度；在随机模式中，你可以选择抽到的车牌难度。越难的车牌加分越多：中等 +1，困难 +2，非常困难 +3，极难 +5。"
 }

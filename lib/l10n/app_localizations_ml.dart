@@ -558,4 +558,51 @@ class AppLocalizationsMl extends AppLocalizations {
   @override
   String get helpModes =>
       'ക്രമരഹിതം: നിങ്ങൾ ഇതുവരെ പരിഹരിക്കാത്ത പ്ലേറ്റുകളിൽ നിന്ന് തിരഞ്ഞെടുക്കുന്നു. തിരഞ്ഞെടുത്തത്: പരിഹരിക്കേണ്ട പ്ലേറ്റ് നിങ്ങൾ ടൈപ്പ് ചെയ്യുന്നു. സാഹസം: നാണയങ്ങളും അടിസ്ഥാന ഓപ്പറേറ്ററുകളുമായി തുടങ്ങുക, പരിഹരിച്ച് നാണയം നേടുക, തെറ്റിനോ ഒഴിവാക്കലിനോ നഷ്ടപ്പെടും, ഉയർന്ന ഓപ്പറേറ്ററുകൾ വാങ്ങാം; നാണയങ്ങൾ തീർന്നാൽ കളി കഴിഞ്ഞു.';
+
+  @override
+  String get difficultyLabel => 'പ്ലേറ്റിന്റെ കാഠിന്യം';
+
+  @override
+  String get difficultyShort => 'പ്ലേറ്റ്';
+
+  @override
+  String get difficultyAny => 'ഏതും';
+
+  @override
+  String get difficultyEasy => 'എളുപ്പം';
+
+  @override
+  String get difficultyIntermediate => 'ഇടത്തരം';
+
+  @override
+  String get difficultyHard => 'കഠിനം';
+
+  @override
+  String get difficultyVeryHard => 'വളരെ കഠിനം';
+
+  @override
+  String get difficultyHardest => 'അതികഠിനം';
+
+  @override
+  String difficultyBonus(int bonus) {
+    String _temp0 = intl.Intl.pluralLogic(
+      bonus,
+      locale: localeName,
+      other: 'ബോണസ് +$bonus',
+      zero: 'ബോണസ് ഇല്ല',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String difficultyExhausted(String difficulty, String level) {
+    return '$level നിലയിൽ ഉത്തരമുള്ള $difficulty കാഠിന്യത്തിലുള്ള പ്ലേറ്റുകൾ ഇനിയില്ല. മറ്റൊരു കാഠിന്യമോ നിലയോ തിരഞ്ഞെടുക്കുക.';
+  }
+
+  @override
+  String get helpDifficultyTitle => 'പ്ലേറ്റിന്റെ കാഠിന്യം';
+
+  @override
+  String get helpDifficulty =>
+      'ഉപയോഗിക്കാവുന്ന ഓപ്പറേറ്ററുകൾ നിശ്ചയിക്കുന്ന നിലയ്ക്ക് പുറമേ, ഉത്തരം കണ്ടെത്താൻ എത്ര പ്രയാസമാണ് എന്നതനുസരിച്ച് ഓരോ പ്ലേറ്റിനും ഒരു കാഠിന്യമുണ്ട്: എളുപ്പം, ഇടത്തരം, കഠിനം, വളരെ കഠിനം അല്ലെങ്കിൽ അതികഠിനം. പ്ലേറ്റിനടുത്തുള്ള ബാഡ്ജ് അതിന്റെ കാഠിന്യം കാണിക്കുന്നു; ക്രമരഹിത മോഡിൽ വരുന്ന പ്ലേറ്റുകളുടെ കാഠിന്യം നിങ്ങൾക്ക് തിരഞ്ഞെടുക്കാം. കഠിനമായ പ്ലേറ്റുകൾക്ക് അധിക പോയിന്റ്: ഇടത്തരം +1, കഠിനം +2, വളരെ കഠിനം +3, അതികഠിനം +5.';
 }

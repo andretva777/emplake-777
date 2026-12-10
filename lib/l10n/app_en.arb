@@ -167,5 +167,18 @@
   "adventureRestart": "New adventure",
   "statAdventureBest": "Adventure best",
   "helpModesTitle": "Modes",
-  "helpModes": "Random: plates drawn among the ones you have not solved yet. Specific: you type the plate you want to solve. Adventure: start with coins and the basic operators, earn coins by solving, lose them by making mistakes or skipping, and buy advanced operators; if you run out of coins, it is game over."
+  "helpModes": "Random: plates drawn among the ones you have not solved yet. Specific: you type the plate you want to solve. Adventure: start with coins and the basic operators, earn coins by solving, lose them by making mistakes or skipping, and buy advanced operators; if you run out of coins, it is game over.",
+
+  "difficultyLabel": "Plate difficulty",
+  "difficultyShort": "Plate",
+  "difficultyAny": "Any",
+  "difficultyEasy": "Easy",
+  "difficultyIntermediate": "Medium",
+  "difficultyHard": "Hard",
+  "difficultyVeryHard": "Very hard",
+  "difficultyHardest": "Extreme",
+  "difficultyBonus": "{bonus, plural, =0{no bonus} other{+{bonus} bonus}}",
+  "difficultyExhausted": "There are no more plates of difficulty {difficulty} with a solution at the {level} level. Choose another difficulty or level.",
+  "helpDifficultyTitle": "Plate difficulty",
+  "helpDifficulty": "Besides the level, which sets the allowed operators, each plate has a difficulty based on how hard it is to find a solution: easy, medium, hard, very hard or extreme. The badge next to the plate shows its difficulty, and in random mode you can choose the difficulty of the plates you get. Harder plates are worth extra points: +1 medium, +2 hard, +3 very hard and +5 extreme."
 }

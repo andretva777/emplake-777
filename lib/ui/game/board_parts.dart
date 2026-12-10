@@ -11,6 +11,7 @@ import '../../game/expression.dart';
 import '../../game/game_controller.dart';
 import '../../game/game_mode.dart';
 import '../../game/line_editing.dart';
+import '../../game/plate_difficulty.dart';
 import '../../game/solver.dart';
 import '../../game/tokens.dart';
 import '../../l10n/app_localizations.dart';
@@ -19,6 +20,7 @@ import '../widgets/license_plate.dart';
 import '../widgets/page_frame.dart';
 import 'balance_scale.dart';
 import 'board_keys.dart';
+import 'difficulty_widgets.dart';
 import 'drag_payload.dart';
 import 'equation_line.dart';
 import 'fly_back.dart';
@@ -166,12 +168,16 @@ class PlateHeader extends StatelessWidget {
     required this.plate,
     required this.left,
     required this.right,
+    this.difficulty,
     this.compact = false,
   });
 
   final String plate;
   final double? left;
   final double? right;
+
+  /// Dificuldade da placa, mostrada num selo logo abaixo dela.
+  final PlateDifficulty? difficulty;
 
   /// Tela estreita: placa menor e sem a balança (que vai para depois do
   /// teclado, em [compactBalance]), para a equação e o teclado caberem.
@@ -206,6 +212,16 @@ class PlateHeader extends StatelessWidget {
             height: compact ? 46 : 58,
           ),
         ),
+        if (difficulty case final difficulty?) ...[
+          const SizedBox(height: 6),
+          AnimatedSwitcher(
+            duration: const Duration(milliseconds: 250),
+            child: DifficultyBadge(
+              difficulty,
+              key: DifficultyBadge.keyFor(difficulty),
+            ),
+          ),
+        ],
         if (!compact) ...[
           const SizedBox(height: 8),
           BalanceScale(left: left, right: right, height: 150),

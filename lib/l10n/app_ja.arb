@@ -167,5 +167,18 @@
   "adventureRestart": "新しいアドベンチャー",
   "statAdventureBest": "アドベンチャーのベスト",
   "helpModesTitle": "モード",
-  "helpModes": "ランダム：まだ解いていないプレートから選ばれます。指定：解きたいプレートを入力します。アドベンチャー：コインと基本の演算子で始め、解くとコインが増え、間違いやスキップで減ります。上級の演算子も買えます。コインがなくなるとゲームオーバーです。"
+  "helpModes": "ランダム：まだ解いていないプレートから選ばれます。指定：解きたいプレートを入力します。アドベンチャー：コインと基本の演算子で始め、解くとコインが増え、間違いやスキップで減ります。上級の演算子も買えます。コインがなくなるとゲームオーバーです。",
+
+  "difficultyLabel": "プレートの難易度",
+  "difficultyShort": "プレート",
+  "difficultyAny": "すべて",
+  "difficultyEasy": "やさしい",
+  "difficultyIntermediate": "ふつう",
+  "difficultyHard": "むずかしい",
+  "difficultyVeryHard": "とてもむずかしい",
+  "difficultyHardest": "最難関",
+  "difficultyBonus": "{bonus, plural, =0{ボーナスなし} other{ボーナス +{bonus}}}",
+  "difficultyExhausted": "{level}レベルで解ける難易度「{difficulty}」のプレートはもうありません。別の難易度かレベルを選んでください。",
+  "helpDifficultyTitle": "プレートの難易度",
+  "helpDifficulty": "使える演算子を決めるレベルとは別に、各プレートには答えの見つけにくさに応じた難易度があります：やさしい、ふつう、むずかしい、とてもむずかしい、最難関。プレートの横のバッジが難易度を示し、ランダムモードでは出てくるプレートの難易度を選べます。難しいプレートほどボーナス点がもらえます：ふつう +1、むずかしい +2、とてもむずかしい +3、最難関 +5。"
 }

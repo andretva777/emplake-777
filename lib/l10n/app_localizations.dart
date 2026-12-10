@@ -1075,6 +1075,78 @@ abstract class AppLocalizations {
   /// In pt, this message translates to:
   /// **'Aleatório: placas sorteadas entre as que você ainda não resolveu. Específico: você digita a placa que quer resolver. Aventura: comece com moedas e os operadores básicos, ganhe moedas acertando, perca errando ou pulando e compre operadores avançados; se as moedas acabarem, fim de jogo.'**
   String get helpModes;
+
+  /// No description provided for @difficultyLabel.
+  ///
+  /// In pt, this message translates to:
+  /// **'Dificuldade da placa'**
+  String get difficultyLabel;
+
+  /// No description provided for @difficultyShort.
+  ///
+  /// In pt, this message translates to:
+  /// **'Placa'**
+  String get difficultyShort;
+
+  /// No description provided for @difficultyAny.
+  ///
+  /// In pt, this message translates to:
+  /// **'Qualquer'**
+  String get difficultyAny;
+
+  /// No description provided for @difficultyEasy.
+  ///
+  /// In pt, this message translates to:
+  /// **'Fácil'**
+  String get difficultyEasy;
+
+  /// No description provided for @difficultyIntermediate.
+  ///
+  /// In pt, this message translates to:
+  /// **'Intermediária'**
+  String get difficultyIntermediate;
+
+  /// No description provided for @difficultyHard.
+  ///
+  /// In pt, this message translates to:
+  /// **'Difícil'**
+  String get difficultyHard;
+
+  /// No description provided for @difficultyVeryHard.
+  ///
+  /// In pt, this message translates to:
+  /// **'Muito difícil'**
+  String get difficultyVeryHard;
+
+  /// No description provided for @difficultyHardest.
+  ///
+  /// In pt, this message translates to:
+  /// **'Extrema'**
+  String get difficultyHardest;
+
+  /// No description provided for @difficultyBonus.
+  ///
+  /// In pt, this message translates to:
+  /// **'{bonus, plural, =0{sem bônus} other{+{bonus} de bônus}}'**
+  String difficultyBonus(int bonus);
+
+  /// No description provided for @difficultyExhausted.
+  ///
+  /// In pt, this message translates to:
+  /// **'Não há mais placas de dificuldade {difficulty} com solução no nível {level}. Escolha outra dificuldade ou outro nível.'**
+  String difficultyExhausted(String difficulty, String level);
+
+  /// No description provided for @helpDifficultyTitle.
+  ///
+  /// In pt, this message translates to:
+  /// **'Dificuldade da placa'**
+  String get helpDifficultyTitle;
+
+  /// No description provided for @helpDifficulty.
+  ///
+  /// In pt, this message translates to:
+  /// **'Além do nível, que define os operadores permitidos, cada placa tem uma dificuldade, conforme o quanto é difícil achar uma solução: fácil, intermediária, difícil, muito difícil ou extrema. O selo ao lado da placa mostra a dificuldade dela e, no modo aleatório, você pode escolher a dificuldade das placas sorteadas. Placas mais difíceis valem pontos a mais: +1 intermediária, +2 difícil, +3 muito difícil e +5 extrema.'**
+  String get helpDifficulty;
 }
 
 class _AppLocalizationsDelegate

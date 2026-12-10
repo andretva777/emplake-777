@@ -557,4 +557,51 @@ class AppLocalizationsUr extends AppLocalizations {
   @override
   String get helpModes =>
       'بے ترتیب: پلیٹیں ان میں سے نکالی جاتی ہیں جو آپ نے ابھی حل نہیں کیں۔ منتخب: آپ وہ پلیٹ ٹائپ کرتے ہیں جسے حل کرنا ہے۔ مہم: سکوں اور بنیادی آپریٹرز سے شروع کریں، حل کر کے سکے کمائیں، غلطی یا چھوڑنے پر کھوئیں اور اعلیٰ آپریٹر خریدیں؛ سکے ختم ہوئے تو کھیل ختم۔';
+
+  @override
+  String get difficultyLabel => 'پلیٹ کی مشکل';
+
+  @override
+  String get difficultyShort => 'پلیٹ';
+
+  @override
+  String get difficultyAny => 'کوئی بھی';
+
+  @override
+  String get difficultyEasy => 'آسان';
+
+  @override
+  String get difficultyIntermediate => 'درمیانی';
+
+  @override
+  String get difficultyHard => 'مشکل';
+
+  @override
+  String get difficultyVeryHard => 'بہت مشکل';
+
+  @override
+  String get difficultyHardest => 'انتہائی';
+
+  @override
+  String difficultyBonus(int bonus) {
+    String _temp0 = intl.Intl.pluralLogic(
+      bonus,
+      locale: localeName,
+      other: 'بونس +$bonus',
+      zero: 'کوئی بونس نہیں',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String difficultyExhausted(String difficulty, String level) {
+    return 'سطح $level پر حل والی $difficulty مشکل کی مزید پلیٹیں نہیں ہیں۔ کوئی اور مشکل یا سطح چنیں۔';
+  }
+
+  @override
+  String get helpDifficultyTitle => 'پلیٹ کی مشکل';
+
+  @override
+  String get helpDifficulty =>
+      'سطح کے علاوہ، جو اجازت شدہ آپریٹرز طے کرتی ہے، ہر پلیٹ کی ایک مشکل ہوتی ہے کہ اس کا حل ڈھونڈنا کتنا مشکل ہے: آسان، درمیانی، مشکل، بہت مشکل یا انتہائی۔ پلیٹ کے ساتھ والا نشان اس کی مشکل دکھاتا ہے، اور بے ترتیب موڈ میں آپ آنے والی پلیٹوں کی مشکل چن سکتے ہیں۔ زیادہ مشکل پلیٹوں پر اضافی پوائنٹس ملتے ہیں: درمیانی +1، مشکل +2، بہت مشکل +3 اور انتہائی +5۔';
 }

@@ -1,5 +1,6 @@
 import '../game/expression.dart';
 import '../game/game_mode.dart';
+import '../game/plate_difficulty.dart';
 import '../game/tokens.dart';
 import '../l10n/app_localizations.dart';
 import '../settings/settings_controller.dart';
@@ -11,6 +12,14 @@ extension DomainL10n on AppLocalizations {
         Level.intermediate => levelIntermediate,
         Level.advanced => levelAdvanced,
         Level.hard => levelHard,
+      };
+
+  String difficultyName(PlateDifficulty difficulty) => switch (difficulty) {
+        PlateDifficulty.easy => difficultyEasy,
+        PlateDifficulty.intermediate => difficultyIntermediate,
+        PlateDifficulty.hard => difficultyHard,
+        PlateDifficulty.veryHard => difficultyVeryHard,
+        PlateDifficulty.hardest => difficultyHardest,
       };
 
   String modeName(GameMode mode) => switch (mode) {

@@ -167,5 +167,18 @@
   "adventureRestart": "Petualangan anyar",
   "statAdventureBest": "Rekor petualangan",
   "helpModesTitle": "Mode",
-  "helpModes": "Acak: plat dipilih saka sing durung sampeyan rampungake. Tartamtu: sampeyan ngetik plat sing arep dirampungake. Petualangan: miwiti karo koin lan operator dhasar, entuk koin kanthi ngrampungake, kelangan koin yen salah utawa ngliwati, lan tuku operator lanjut; yen koin entek, dolanan rampung."
+  "helpModes": "Acak: plat dipilih saka sing durung sampeyan rampungake. Tartamtu: sampeyan ngetik plat sing arep dirampungake. Petualangan: miwiti karo koin lan operator dhasar, entuk koin kanthi ngrampungake, kelangan koin yen salah utawa ngliwati, lan tuku operator lanjut; yen koin entek, dolanan rampung.",
+
+  "difficultyLabel": "Angèle plat",
+  "difficultyShort": "Plat",
+  "difficultyAny": "Apa waé",
+  "difficultyEasy": "Gampang",
+  "difficultyIntermediate": "Sedheng",
+  "difficultyHard": "Angel",
+  "difficultyVeryHard": "Angel banget",
+  "difficultyHardest": "Ekstrem",
+  "difficultyBonus": "{bonus, plural, =0{tanpa bonus} other{bonus +{bonus}}}",
+  "difficultyExhausted": "Ora ana manèh plat kanthi angèl {difficulty} sing duwé solusi ing tingkat {level}. Pilih angèl utawa tingkat liyané.",
+  "helpDifficultyTitle": "Angèle plat",
+  "helpDifficulty": "Saliyané tingkat, sing nemtokaké operasi sing kena dienggo, saben plat duwé angèl miturut angèlé golèk solusiné: gampang, sedheng, angel, angel banget, utawa ekstrem. Lencana ing sandhingé plat nuduhaké angèlé, lan ing mode acak sampeyan bisa milih angèlé plat sing diundi. Plat sing luwih angel regané poin tambahan: +1 sedheng, +2 angel, +3 angel banget, lan +5 ekstrem."
 }

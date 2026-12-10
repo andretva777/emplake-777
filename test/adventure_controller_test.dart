@@ -2,6 +2,7 @@ import 'dart:convert';
 
 import 'package:emplake/core/providers.dart';
 import 'package:emplake/data/progress_repository.dart';
+import 'package:emplake/game/plate_difficulty.dart';
 import 'package:emplake/game/adventure_controller.dart';
 import 'package:emplake/game/game_controller.dart';
 import 'package:emplake/game/line_editing.dart';
@@ -12,6 +13,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'fakes.dart';
+import 'ranking.dart';
 
 Future<(ProviderContainer, FakeProgressRepository)> setUp({
   Map<String, Object> prefs = const {},
@@ -23,6 +25,7 @@ Future<(ProviderContainer, FakeProgressRepository)> setUp({
   final container = ProviderContainer(
     overrides: [
       sharedPrefsProvider.overrideWithValue(sharedPrefs),
+      plateRankingProvider.overrideWithValue(testRanking),
       authSessionProvider.overrideWithValue(
         AuthSession(const AppUser(uid: 'demo', email: 'demo@example.com')),
       ),

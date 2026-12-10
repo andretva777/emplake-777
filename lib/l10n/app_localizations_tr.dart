@@ -557,4 +557,51 @@ class AppLocalizationsTr extends AppLocalizations {
   @override
   String get helpModes =>
       'Rastgele: plakalar henüz çözmediklerin arasından çekilir. Seçmeli: çözmek istediğin plakayı yazarsın. Macera: jetonlar ve temel operatörlerle başla, çözerek jeton kazan, hata yapınca ya da atlayınca kaybet ve ileri operatörler satın al; jetonların biterse oyun biter.';
+
+  @override
+  String get difficultyLabel => 'Plaka zorluğu';
+
+  @override
+  String get difficultyShort => 'Plaka';
+
+  @override
+  String get difficultyAny => 'Herhangi';
+
+  @override
+  String get difficultyEasy => 'Kolay';
+
+  @override
+  String get difficultyIntermediate => 'Orta';
+
+  @override
+  String get difficultyHard => 'Zor';
+
+  @override
+  String get difficultyVeryHard => 'Çok zor';
+
+  @override
+  String get difficultyHardest => 'Aşırı zor';
+
+  @override
+  String difficultyBonus(int bonus) {
+    String _temp0 = intl.Intl.pluralLogic(
+      bonus,
+      locale: localeName,
+      other: '+$bonus bonus',
+      zero: 'bonus yok',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String difficultyExhausted(String difficulty, String level) {
+    return '$level seviyesinde çözümü olan $difficulty zorlukta başka plaka kalmadı. Başka bir zorluk ya da seviye seç.';
+  }
+
+  @override
+  String get helpDifficultyTitle => 'Plaka zorluğu';
+
+  @override
+  String get helpDifficulty =>
+      'İzin verilen işlemleri belirleyen seviyenin yanı sıra, her plakanın çözüm bulmanın ne kadar zor olduğuna göre bir zorluğu vardır: kolay, orta, zor, çok zor ya da aşırı zor. Plakanın yanındaki rozet zorluğunu gösterir; rastgele modda çekilecek plakaların zorluğunu seçebilirsin. Daha zor plakalar ek puan getirir: orta +1, zor +2, çok zor +3 ve aşırı zor +5.';
 }

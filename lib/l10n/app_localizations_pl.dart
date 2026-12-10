@@ -563,4 +563,51 @@ class AppLocalizationsPl extends AppLocalizations {
   @override
   String get helpModes =>
       'Losowy: tablice losowane spośród jeszcze nierozwiązanych. Wybrany: wpisujesz tablicę, którą chcesz rozwiązać. Przygoda: zacznij z monetami i podstawowymi operatorami, zdobywaj monety, rozwiązując, trać je za błędy lub pominięcia i kupuj zaawansowane operatory; gdy skończą się monety, gra się kończy.';
+
+  @override
+  String get difficultyLabel => 'Trudność tablicy';
+
+  @override
+  String get difficultyShort => 'Tablica';
+
+  @override
+  String get difficultyAny => 'Dowolna';
+
+  @override
+  String get difficultyEasy => 'Łatwa';
+
+  @override
+  String get difficultyIntermediate => 'Średnia';
+
+  @override
+  String get difficultyHard => 'Trudna';
+
+  @override
+  String get difficultyVeryHard => 'Bardzo trudna';
+
+  @override
+  String get difficultyHardest => 'Ekstremalna';
+
+  @override
+  String difficultyBonus(int bonus) {
+    String _temp0 = intl.Intl.pluralLogic(
+      bonus,
+      locale: localeName,
+      other: 'premia +$bonus',
+      zero: 'bez premii',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String difficultyExhausted(String difficulty, String level) {
+    return 'Nie ma już tablic o trudności $difficulty z rozwiązaniem na poziomie $level. Wybierz inną trudność lub poziom.';
+  }
+
+  @override
+  String get helpDifficultyTitle => 'Trudność tablicy';
+
+  @override
+  String get helpDifficulty =>
+      'Oprócz poziomu, który określa dozwolone operatory, każda tablica ma trudność zależną od tego, jak trudno znaleźć rozwiązanie: łatwa, średnia, trudna, bardzo trudna lub ekstremalna. Plakietka obok tablicy pokazuje jej trudność, a w trybie losowym możesz wybrać trudność losowanych tablic. Trudniejsze tablice dają dodatkowe punkty: +1 średnia, +2 trudna, +3 bardzo trudna i +5 ekstremalna.';
 }

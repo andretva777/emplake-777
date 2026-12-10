@@ -555,4 +555,51 @@ class AppLocalizationsPa extends AppLocalizations {
   @override
   String get helpModes =>
       'بے ترتیب: پلیٹاں اوہناں وچوں کڈھیاں جاندیاں نیں جیہڑیاں تسیں اجے حل نئیں کیتیاں۔ چنی ہوئی: تسیں اوہ پلیٹ ٹائپ کردے او جیہڑی حل کرنی اے۔ مہم: سکیاں تے بنیادی آپریٹراں نال شروع کرو، حل کر کے سکے کماؤ، غلطی یا چھڈن تے گواؤ تے اگیرے آپریٹر خریدو؛ سکے مک گئے تاں کھیڈ مک گئی۔';
+
+  @override
+  String get difficultyLabel => 'پلیٹ دی اوکھیائی';
+
+  @override
+  String get difficultyShort => 'پلیٹ';
+
+  @override
+  String get difficultyAny => 'کوئی وی';
+
+  @override
+  String get difficultyEasy => 'سوکھی';
+
+  @override
+  String get difficultyIntermediate => 'درمیانی';
+
+  @override
+  String get difficultyHard => 'اوکھی';
+
+  @override
+  String get difficultyVeryHard => 'بہت اوکھی';
+
+  @override
+  String get difficultyHardest => 'انتہائی';
+
+  @override
+  String difficultyBonus(int bonus) {
+    String _temp0 = intl.Intl.pluralLogic(
+      bonus,
+      locale: localeName,
+      other: 'بونس +$bonus',
+      zero: 'کوئی بونس نئیں',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String difficultyExhausted(String difficulty, String level) {
+    return 'پدھر $level تے حل والیاں $difficulty اوکھیائی دیاں ہور پلیٹاں نئیں ہیگیاں۔ کوئی ہور اوکھیائی یا پدھر چنو۔';
+  }
+
+  @override
+  String get helpDifficultyTitle => 'پلیٹ دی اوکھیائی';
+
+  @override
+  String get helpDifficulty =>
+      'پدھر توں علاوہ، جیہڑا ورتے جا سکن والے آپریٹر طے کردا اے، ہر پلیٹ دی اک اوکھیائی ہوندی اے کہ اوہدا حل لبھنا کنا اوکھا اے: سوکھی، درمیانی، اوکھی، بہت اوکھی یا انتہائی۔ پلیٹ دے نال والا نشان اوہدی اوکھیائی وکھاندا اے، تے بے ترتیب موڈ وچ تسیں آن والیاں پلیٹاں دی اوکھیائی چن سکدے او۔ ودھ اوکھیاں پلیٹاں تے وادھو نمبر ملدے نیں: درمیانی +1، اوکھی +2، بہت اوکھی +3 تے انتہائی +5۔';
 }

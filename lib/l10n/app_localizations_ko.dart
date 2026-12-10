@@ -543,4 +543,51 @@ class AppLocalizationsKo extends AppLocalizations {
   @override
   String get helpModes =>
       '무작위: 아직 풀지 않은 번호판 중에서 뽑습니다. 지정: 풀고 싶은 번호판을 입력합니다. 모험: 코인과 기본 연산자로 시작해 풀면 코인을 얻고, 틀리거나 건너뛰면 잃으며, 고급 연산자를 살 수 있습니다. 코인이 떨어지면 게임이 끝납니다.';
+
+  @override
+  String get difficultyLabel => '번호판 난이도';
+
+  @override
+  String get difficultyShort => '번호판';
+
+  @override
+  String get difficultyAny => '전체';
+
+  @override
+  String get difficultyEasy => '쉬움';
+
+  @override
+  String get difficultyIntermediate => '보통';
+
+  @override
+  String get difficultyHard => '어려움';
+
+  @override
+  String get difficultyVeryHard => '매우 어려움';
+
+  @override
+  String get difficultyHardest => '극한';
+
+  @override
+  String difficultyBonus(int bonus) {
+    String _temp0 = intl.Intl.pluralLogic(
+      bonus,
+      locale: localeName,
+      other: '보너스 +$bonus',
+      zero: '보너스 없음',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String difficultyExhausted(String difficulty, String level) {
+    return '$level 레벨에서 풀 수 있는 난이도 $difficulty의 번호판이 더 이상 없습니다. 다른 난이도나 레벨을 선택하세요.';
+  }
+
+  @override
+  String get helpDifficultyTitle => '번호판 난이도';
+
+  @override
+  String get helpDifficulty =>
+      '사용할 수 있는 연산자를 정하는 레벨과 별도로, 각 번호판에는 답을 찾기가 얼마나 어려운지에 따른 난이도가 있습니다: 쉬움, 보통, 어려움, 매우 어려움, 극한. 번호판 옆의 배지가 난이도를 보여 주며, 무작위 모드에서는 나올 번호판의 난이도를 고를 수 있습니다. 어려운 번호판일수록 보너스 점수를 받습니다: 보통 +1, 어려움 +2, 매우 어려움 +3, 극한 +5.';
 }

@@ -6,6 +6,7 @@ import '../../core/providers.dart';
 import '../../game/adventure_controller.dart';
 import '../../game/game_controller.dart';
 import '../../game/line_editing.dart';
+import '../../game/plate_difficulty.dart';
 import '../../game/tokens.dart';
 import '../../l10n/app_localizations.dart';
 import '../widgets/app_loader.dart';
@@ -369,6 +370,7 @@ class _AdventureBoardState extends ConsumerState<_AdventureBoard>
               plate: plate,
               left: evaluation.left.value,
               right: evaluation.right.value,
+              difficulty: ref.watch(plateRankingProvider).difficultyOf(plate),
               compact: compact,
             ),
             const SizedBox(height: 12),

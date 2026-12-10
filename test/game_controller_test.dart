@@ -2,6 +2,7 @@ import 'dart:convert';
 
 import 'package:emplake/core/providers.dart';
 import 'package:emplake/data/progress_repository.dart';
+import 'package:emplake/game/plate_difficulty.dart';
 import 'package:emplake/game/game_controller.dart';
 import 'package:emplake/game/game_mode.dart';
 import 'package:emplake/game/solver.dart';
@@ -11,6 +12,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'fakes.dart';
+import 'ranking.dart';
 
 Future<(ProviderContainer, FakeProgressRepository)> setUpGame({
   Map<String, Object> prefs = const {},
@@ -22,6 +24,7 @@ Future<(ProviderContainer, FakeProgressRepository)> setUpGame({
   final container = ProviderContainer(
     overrides: [
       sharedPrefsProvider.overrideWithValue(sharedPrefs),
+      plateRankingProvider.overrideWithValue(testRanking),
       authSessionProvider.overrideWithValue(
         AuthSession(const AppUser(uid: 'demo', email: 'demo@example.com')),
       ),
@@ -340,5 +343,98 @@ void main() {
     expect(c.read(gameProvider).plate, '8131');
     c.read(gameModeProvider.notifier).select(GameMode.specific);
     expect(c.read(gameProvider).plate, '4444');
+  });
+
+  group('dificuldade da placa', () {
+    test('o filtro só sorteia placas da dificuldade escolhida', () async {
+      final (c, _) = await setUpGame();
+      final game = c.read(gameProvider.notifier);
+      await game.ensureReady();
+      game.setDifficulty(PlateDifficulty.hard);
+      final seen = <String>{};
+      for (var i = 0; i < 6; i++) {
+        final plate = c.read(gameProvider).plate!;
+        expect(testRanking.difficultyOf(plate), PlateDifficulty.hard);
+        seen.add(plate);
+        game.skip();
+      }
+      expect(seen, hasLength(6));
+      expect(c.read(gameProvider).difficulty, PlateDifficulty.hard);
+    });
+
+    test('a escolha fica salva com a partida', () async {
+      final (c, _) = await setUpGame();
+      final game = c.read(gameProvider.notifier);
+      await game.ensureReady();
+      game.setDifficulty(PlateDifficulty.intermediate);
+      final saved = c.read(sharedPrefsProvider).getString('game.demo')!;
+      expect(jsonDecode(saved)['difficulty'], 'intermediate');
+      c.invalidate(gameProvider);
+      expect(c.read(gameProvider).difficulty, PlateDifficulty.intermediate);
+    });
+
+    test('a placa atual fica se ainda servir', () async {
+      final (c, _) = await setUpGame(
+        prefs: {'game.demo': savedGame('0356', '0+3=56')},
+      );
+      final game = c.read(gameProvider.notifier);
+      await game.ensureReady();
+      game.setDifficulty(PlateDifficulty.hard); // 0356 é difícil
+      expect(c.read(gameProvider).plate, '0356');
+      expect(line(c.read(gameProvider)), '0+3=56');
+      game.setDifficulty(PlateDifficulty.easy);
+      final plate = c.read(gameProvider).plate!;
+      expect(testRanking.difficultyOf(plate), PlateDifficulty.easy);
+      game.setDifficulty(null); // qualquer: a placa fácil continua
+      expect(c.read(gameProvider).plate, plate);
+    });
+
+    test('placa resolvida não volta; sem placas, avisa', () async {
+      final veryHard = testRanking.platesOf(PlateDifficulty.veryHard);
+      final (c, _) = await setUpGame(
+        repo: FakeProgressRepository(
+          solved: {for (final p in veryHard.skip(1)) p: Level.easy},
+        ),
+      );
+      final game = c.read(gameProvider.notifier);
+      await game.ensureReady();
+      game.setDifficulty(PlateDifficulty.veryHard);
+      expect(c.read(gameProvider).plate, veryHard.first);
+      game.skip(); // a única que restava
+      final s = c.read(gameProvider);
+      expect(s.exhausted, isTrue);
+      expect(s.plate, isNull);
+      game.setDifficulty(null);
+      expect(c.read(gameProvider).plate, isNotNull);
+      expect(c.read(gameProvider).exhausted, isFalse);
+    });
+
+    test('no nível difícil não há placas difíceis', () async {
+      final (c, _) = await setUpGame();
+      final game = c.read(gameProvider.notifier);
+      await game.ensureReady();
+      game.setLevel(Level.hard);
+      game.setDifficulty(PlateDifficulty.hard);
+      expect(c.read(gameProvider).exhausted, isTrue);
+      // Num nível com mais operadores, há.
+      game.setLevel(Level.easy);
+      final plate = c.read(gameProvider).plate!;
+      expect(testRanking.difficultyOf(plate), PlateDifficulty.hard);
+    });
+
+    test('placa difícil vale os pontos do nível mais o bônus', () async {
+      final (c, repo) = await setUpGame(
+        prefs: {'game.demo': savedGame('0356', '0=3!*5!-6!')},
+      );
+      final game = c.read(gameProvider.notifier);
+      await game.ensureReady();
+      expect(game.pointsFor('0356'), 1 + 2);
+      await game.check();
+      final s = c.read(gameProvider);
+      expect((s.feedback as FeedbackCorrect).points, 3);
+      expect(s.score, 3);
+      expect(repo.score, 3);
+      expect(repo.solved['0356'], Level.easy);
+    });
   });
 }

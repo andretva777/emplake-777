@@ -559,4 +559,51 @@ class AppLocalizationsFil extends AppLocalizations {
   @override
   String get helpModes =>
       'Random: binubunot ang mga plaka mula sa hindi mo pa nalulutas. Pinili: ita-type mo ang plakang gusto mong lutasin. Pakikipagsapalaran: magsimula sa barya at mga pangunahing operator, kumita ng barya sa paglutas, mawalan nito sa mali o paglaktaw, at bumili ng mga abanteng operator; kapag naubos ang barya, tapos na ang laro.';
+
+  @override
+  String get difficultyLabel => 'Hirap ng plaka';
+
+  @override
+  String get difficultyShort => 'Plaka';
+
+  @override
+  String get difficultyAny => 'Kahit ano';
+
+  @override
+  String get difficultyEasy => 'Madali';
+
+  @override
+  String get difficultyIntermediate => 'Katamtaman';
+
+  @override
+  String get difficultyHard => 'Mahirap';
+
+  @override
+  String get difficultyVeryHard => 'Napakahirap';
+
+  @override
+  String get difficultyHardest => 'Sukdulan';
+
+  @override
+  String difficultyBonus(int bonus) {
+    String _temp0 = intl.Intl.pluralLogic(
+      bonus,
+      locale: localeName,
+      other: '+$bonus na bonus',
+      zero: 'walang bonus',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String difficultyExhausted(String difficulty, String level) {
+    return 'Wala nang plaka na may hirap na $difficulty at may sagot sa antas na $level. Pumili ng ibang hirap o antas.';
+  }
+
+  @override
+  String get helpDifficultyTitle => 'Hirap ng plaka';
+
+  @override
+  String get helpDifficulty =>
+      'Bukod sa antas, na nagtatakda ng mga operator na puwedeng gamitin, may hirap ang bawat plaka ayon sa kung gaano kahirap humanap ng sagot: madali, katamtaman, mahirap, napakahirap, o sukdulan. Ipinapakita ng tsapa sa tabi ng plaka ang hirap nito, at sa random na mode ay mapipili mo ang hirap ng mga plakang lalabas. May dagdag na puntos ang mas mahihirap: +1 katamtaman, +2 mahirap, +3 napakahirap, at +5 sukdulan.';
 }

@@ -559,4 +559,51 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get helpModes =>
       'Aleatorio: placas sorteadas entre las que aún no resolviste. Específico: escribes la placa que quieres resolver. Aventura: empieza con monedas y los operadores básicos, gana monedas acertando, piérdelas al fallar o saltar y compra operadores avanzados; si te quedas sin monedas, fin del juego.';
+
+  @override
+  String get difficultyLabel => 'Dificultad de la matrícula';
+
+  @override
+  String get difficultyShort => 'Matrícula';
+
+  @override
+  String get difficultyAny => 'Cualquiera';
+
+  @override
+  String get difficultyEasy => 'Fácil';
+
+  @override
+  String get difficultyIntermediate => 'Intermedia';
+
+  @override
+  String get difficultyHard => 'Difícil';
+
+  @override
+  String get difficultyVeryHard => 'Muy difícil';
+
+  @override
+  String get difficultyHardest => 'Extrema';
+
+  @override
+  String difficultyBonus(int bonus) {
+    String _temp0 = intl.Intl.pluralLogic(
+      bonus,
+      locale: localeName,
+      other: '+$bonus de bonificación',
+      zero: 'sin bonificación',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String difficultyExhausted(String difficulty, String level) {
+    return 'No quedan matrículas de dificultad $difficulty con solución en el nivel $level. Elige otra dificultad u otro nivel.';
+  }
+
+  @override
+  String get helpDifficultyTitle => 'Dificultad de la matrícula';
+
+  @override
+  String get helpDifficulty =>
+      'Además del nivel, que define los operadores permitidos, cada matrícula tiene una dificultad según lo difícil que es encontrar una solución: fácil, intermedia, difícil, muy difícil o extrema. El sello junto a la matrícula muestra su dificultad y, en el modo aleatorio, puedes elegir la dificultad de las matrículas que salen. Las más difíciles valen puntos extra: +1 intermedia, +2 difícil, +3 muy difícil y +5 extrema.';
 }

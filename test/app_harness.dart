@@ -3,6 +3,7 @@ import 'dart:convert';
 import 'package:emplake/app.dart';
 import 'package:emplake/core/providers.dart';
 import 'package:emplake/data/progress_repository.dart';
+import 'package:emplake/game/plate_difficulty.dart';
 import 'package:emplake/game/tokens.dart';
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
@@ -12,6 +13,7 @@ import 'package:google_fonts/google_fonts.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'fakes.dart';
+import 'ranking.dart';
 
 /// Partida clássica salva (modo aleatório).
 String savedClassic(String plate, String pieces, {String level = 'easy'}) =>
@@ -52,6 +54,7 @@ Future<ProviderContainer> pumpApp(
   final container = ProviderContainer(
     overrides: [
       sharedPrefsProvider.overrideWithValue(sharedPrefs),
+      plateRankingProvider.overrideWithValue(testRanking),
       authSessionProvider.overrideWithValue(
         AuthSession(const AppUser(uid: 'demo', email: 'demo@example.com')),
       ),

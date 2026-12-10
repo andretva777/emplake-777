@@ -562,4 +562,51 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get helpModes =>
       'عشوائي: تُسحب اللوحات من بين التي لم تحلّها بعد. محدّد: تكتب اللوحة التي تريد حلّها. مغامرة: ابدأ بعملات وبالعمليات الأساسية، واكسب العملات بالحلّ، واخسرها بالخطأ أو التخطي، واشترِ عمليات متقدّمة؛ إذا نفدت العملات انتهت اللعبة.';
+
+  @override
+  String get difficultyLabel => 'صعوبة اللوحة';
+
+  @override
+  String get difficultyShort => 'اللوحة';
+
+  @override
+  String get difficultyAny => 'أي صعوبة';
+
+  @override
+  String get difficultyEasy => 'سهلة';
+
+  @override
+  String get difficultyIntermediate => 'متوسطة';
+
+  @override
+  String get difficultyHard => 'صعبة';
+
+  @override
+  String get difficultyVeryHard => 'صعبة جدًا';
+
+  @override
+  String get difficultyHardest => 'قصوى';
+
+  @override
+  String difficultyBonus(int bonus) {
+    String _temp0 = intl.Intl.pluralLogic(
+      bonus,
+      locale: localeName,
+      other: 'مكافأة +$bonus',
+      zero: 'بلا مكافأة',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String difficultyExhausted(String difficulty, String level) {
+    return 'لم تعد هناك لوحات بصعوبة $difficulty لها حل في المستوى $level. اختر صعوبة أخرى أو مستوى آخر.';
+  }
+
+  @override
+  String get helpDifficultyTitle => 'صعوبة اللوحة';
+
+  @override
+  String get helpDifficulty =>
+      'إلى جانب المستوى الذي يحدد العمليات المسموح بها، لكل لوحة صعوبة بحسب مدى صعوبة إيجاد حل لها: سهلة أو متوسطة أو صعبة أو صعبة جدًا أو قصوى. تُظهر الشارة بجانب اللوحة صعوبتها، وفي الوضع العشوائي يمكنك اختيار صعوبة اللوحات التي تظهر. اللوحات الأصعب تمنح نقاطًا إضافية: +1 للمتوسطة و+2 للصعبة و+3 للصعبة جدًا و+5 للقصوى.';
 }

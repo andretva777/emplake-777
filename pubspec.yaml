@@ -77,9 +77,10 @@ flutter:
   generate: true
   uses-material-design: true
 
-  # Avatares da conta (SVG).
+  # Avatares da conta (SVG) e ranking de dificuldade das placas.
   assets:
     - assets/avatars/
+    - assets/data/plate_rank.txt
 
   # An image asset can refer to one or more resolution-specific "variants", see
   # https://flutter.dev/to/resolution-aware-images

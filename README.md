@@ -28,6 +28,13 @@ Também tem:
   turco, urdu e vietnamita. O idioma é escolhido pela bandeira, no login ou
   nas configurações; em árabe, urdu e panjabi ocidental o app fica da
   direita para a esquerda.
+- **Dificuldade da placa**: além do nível (quais operadores valem), cada
+  placa tem uma dificuldade, tirada do ranking de soluções
+  (`assets/data/plate_rank.txt`): ranking 1–6 é fácil, 7–11 intermediária,
+  12–15 difícil, 16–17 muito difícil e, fora do arquivo, extrema. Um selo ao
+  lado da placa mostra a dificuldade em todos os modos; no modo aleatório dá
+  para escolher a dificuldade das placas sorteadas. Placas mais difíceis
+  valem pontos a mais: +1, +2, +3 e +5.
 - **Conta**: o avatar no topo de cada página abre a conta, onde dá para
   escolher um de 10 avatares (5 femininos e 5 masculinos) e sair. O avatar
   fica salvo na nuvem e aparece no ranking.
@@ -87,7 +94,7 @@ preciso configurar redirecionamentos).
 
 | Pasta | Conteúdo |
 | --- | --- |
-| `lib/game` | Operadores e níveis, analisador/avaliador de expressões, conversão para LaTeX, solver e controladores dos modos (Riverpod) |
+| `lib/game` | Operadores e níveis, dificuldade das placas, analisador/avaliador de expressões, conversão para LaTeX, solver e controladores dos modos (Riverpod) |
 | `lib/data` | Leitura e escrita do progresso no Firestore |
 | `lib/settings` | Configurações persistidas (tema, fonte, cor, idioma, som) |
 | `lib/routing` | Rotas com go_router e retomada da última página |

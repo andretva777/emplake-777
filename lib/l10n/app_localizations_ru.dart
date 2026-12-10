@@ -563,4 +563,51 @@ class AppLocalizationsRu extends AppLocalizations {
   @override
   String get helpModes =>
       'Случайный: номера выбираются из тех, что вы ещё не решили. Выбранный: вы вводите номер, который хотите решить. Приключение: начните с монетами и базовыми операторами, зарабатывайте монеты решениями, теряйте их за ошибки и пропуски и покупайте продвинутые операторы; если монеты кончатся, игра окончена.';
+
+  @override
+  String get difficultyLabel => 'Сложность номера';
+
+  @override
+  String get difficultyShort => 'Номер';
+
+  @override
+  String get difficultyAny => 'Любая';
+
+  @override
+  String get difficultyEasy => 'Лёгкая';
+
+  @override
+  String get difficultyIntermediate => 'Средняя';
+
+  @override
+  String get difficultyHard => 'Сложная';
+
+  @override
+  String get difficultyVeryHard => 'Очень сложная';
+
+  @override
+  String get difficultyHardest => 'Экстремальная';
+
+  @override
+  String difficultyBonus(int bonus) {
+    String _temp0 = intl.Intl.pluralLogic(
+      bonus,
+      locale: localeName,
+      other: 'бонус +$bonus',
+      zero: 'без бонуса',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String difficultyExhausted(String difficulty, String level) {
+    return 'Номеров сложности «$difficulty» с решением на уровне «$level» больше нет. Выберите другую сложность или уровень.';
+  }
+
+  @override
+  String get helpDifficultyTitle => 'Сложность номера';
+
+  @override
+  String get helpDifficulty =>
+      'Помимо уровня, который задаёт допустимые операторы, у каждого номера есть сложность — насколько трудно найти решение: лёгкая, средняя, сложная, очень сложная или экстремальная. Значок рядом с номером показывает его сложность, а в случайном режиме можно выбрать сложность выпадающих номеров. Более сложные номера приносят дополнительные очки: +1 средняя, +2 сложная, +3 очень сложная и +5 экстремальная.';
 }

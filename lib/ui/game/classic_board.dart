@@ -6,6 +6,7 @@ import '../../core/providers.dart';
 import '../../game/game_controller.dart';
 import '../../game/game_mode.dart';
 import '../../game/line_editing.dart';
+import '../../game/plate_difficulty.dart';
 import '../../game/tokens.dart';
 import '../../l10n/app_localizations.dart';
 import '../../settings/app_theme.dart';
@@ -14,6 +15,7 @@ import '../widgets/app_loader.dart';
 import '../widgets/license_plate.dart';
 import '../widgets/page_frame.dart';
 import 'board_parts.dart';
+import 'difficulty_widgets.dart';
 import 'operator_tray.dart';
 
 /// Modos aleatório e específico: carrega da nuvem as placas já resolvidas e
@@ -118,6 +120,16 @@ class _ClassicBoardState extends ConsumerState<_ClassicBoard>
     _game.changePlate();
   }
 
+  void _setDifficulty(PlateDifficulty? difficulty) {
+    final state = ref.read(gameProvider);
+    final plate = state.plate;
+    final keeps = plate != null &&
+        (difficulty == null ||
+            ref.read(plateRankingProvider).difficultyOf(plate) == difficulty);
+    if (!keeps) flyAllHome();
+    _game.setDifficulty(difficulty);
+  }
+
   void _setLevel(Level level) {
     if (level == ref.read(gameProvider).level) return;
     flyAllHome();
@@ -154,6 +166,22 @@ class _ClassicBoardState extends ConsumerState<_ClassicBoard>
     });
     final theme = Theme.of(context);
     final levelPicker = LevelPicker(level: state.level, onChanged: _setLevel);
+    // No modo aleatório, também a dificuldade das placas sorteadas.
+    final pickers = specific
+        ? levelPicker
+        : Wrap(
+            alignment: WrapAlignment.center,
+            spacing: 8,
+            runSpacing: 8,
+            children: [
+              levelPicker,
+              DifficultyPicker(
+                difficulty: state.difficulty,
+                onChanged: _setDifficulty,
+              ),
+            ],
+          );
+    final ranking = ref.watch(plateRankingProvider);
     final plate = state.plate;
 
     if (plate == null) {
@@ -168,12 +196,13 @@ class _ClassicBoardState extends ConsumerState<_ClassicBoard>
               constraints: const BoxConstraints(maxWidth: 560),
               child: Column(
                 children: [
-                  levelPicker,
+                  pickers,
                   const SizedBox(height: 24),
                   if (specific)
                     _PlateInput(level: state.level)
                   else ...[
-                    // Todas as placas com solução neste nível já saíram.
+                    // Todas as placas com solução neste nível (e nesta
+                    // dificuldade, com filtro) já saíram.
                     Icon(
                       Icons.workspace_premium_rounded,
                       size: 72,
@@ -181,7 +210,13 @@ class _ClassicBoardState extends ConsumerState<_ClassicBoard>
                     ),
                     const SizedBox(height: 16),
                     Text(
-                      l10n.allSolved,
+                      switch (state.difficulty) {
+                        null => l10n.allSolved,
+                        final d => l10n.difficultyExhausted(
+                            l10n.difficultyName(d),
+                            l10n.levelName(state.level),
+                          ),
+                      },
                       textAlign: TextAlign.center,
                       style: theme.textTheme.titleLarge,
                     ),
@@ -202,7 +237,7 @@ class _ClassicBoardState extends ConsumerState<_ClassicBoard>
       autofocus: true,
       onKeyEvent: _onKey,
       child: BoardLayout(
-        top: [levelPicker],
+        top: [pickers],
         stage: (width, compact) => Column(
           mainAxisSize: MainAxisSize.min,
           children: [
@@ -210,6 +245,7 @@ class _ClassicBoardState extends ConsumerState<_ClassicBoard>
               plate: plate,
               left: evaluation.left.value,
               right: evaluation.right.value,
+              difficulty: ranking.difficultyOf(plate),
               compact: compact,
             ),
             const SizedBox(height: 12),

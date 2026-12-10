@@ -560,4 +560,51 @@ class AppLocalizationsTa extends AppLocalizations {
   @override
   String get helpModes =>
       'சீரற்றது: நீங்கள் இன்னும் தீர்க்காத பலகைகளிலிருந்து தேர்ந்தெடுக்கப்படும். குறிப்பிட்டது: தீர்க்க விரும்பும் பலகையைத் தட்டச்சு செய்கிறீர்கள். சாகசம்: நாணயங்களுடனும் அடிப்படைச் செயலிகளுடனும் தொடங்கி, தீர்த்து நாணயம் ஈட்டுங்கள், தவறு அல்லது தவிர்ப்பால் இழப்பீர்கள், மேம்பட்ட செயலிகளை வாங்கலாம்; நாணயங்கள் தீர்ந்தால் விளையாட்டு முடியும்.';
+
+  @override
+  String get difficultyLabel => 'பலகையின் கடினம்';
+
+  @override
+  String get difficultyShort => 'பலகை';
+
+  @override
+  String get difficultyAny => 'ஏதேனும்';
+
+  @override
+  String get difficultyEasy => 'எளிது';
+
+  @override
+  String get difficultyIntermediate => 'நடுத்தரம்';
+
+  @override
+  String get difficultyHard => 'கடினம்';
+
+  @override
+  String get difficultyVeryHard => 'மிகக் கடினம்';
+
+  @override
+  String get difficultyHardest => 'உச்சம்';
+
+  @override
+  String difficultyBonus(int bonus) {
+    String _temp0 = intl.Intl.pluralLogic(
+      bonus,
+      locale: localeName,
+      other: 'போனஸ் +$bonus',
+      zero: 'போனஸ் இல்லை',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String difficultyExhausted(String difficulty, String level) {
+    return '$level நிலையில் தீர்வுள்ள $difficulty கடினப் பலகைகள் இனி இல்லை. வேறு கடினத்தையோ நிலையையோ தேர்ந்தெடுங்கள்.';
+  }
+
+  @override
+  String get helpDifficultyTitle => 'பலகையின் கடினம்';
+
+  @override
+  String get helpDifficulty =>
+      'பயன்படுத்தக்கூடிய செயலிகளைத் தீர்மானிக்கும் நிலையைத் தவிர, தீர்வு காண்பது எவ்வளவு கடினம் என்பதைப் பொறுத்து ஒவ்வொரு பலகைக்கும் ஒரு கடினம் உண்டு: எளிது, நடுத்தரம், கடினம், மிகக் கடினம் அல்லது உச்சம். பலகையின் அருகில் உள்ள பதக்கம் அதன் கடினத்தைக் காட்டும்; சீரற்ற முறையில் வரும் பலகைகளின் கடினத்தை நீங்கள் தேர்ந்தெடுக்கலாம். கடினமான பலகைகளுக்குக் கூடுதல் புள்ளிகள்: நடுத்தரம் +1, கடினம் +2, மிகக் கடினம் +3, உச்சம் +5.';
 }

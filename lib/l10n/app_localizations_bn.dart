@@ -552,4 +552,51 @@ class AppLocalizationsBn extends AppLocalizations {
   @override
   String get helpModes =>
       'এলোমেলো: যে প্লেট এখনো সমাধান করেননি সেগুলো থেকে বাছাই হয়। নির্দিষ্ট: আপনি যে প্লেট সমাধান করতে চান তা টাইপ করেন। অভিযান: কয়েন ও মৌলিক অপারেটর নিয়ে শুরু করুন, সমাধান করে কয়েন জিতুন, ভুল বা এড়ালে হারান এবং উন্নত অপারেটর কিনুন; কয়েন ফুরোলে খেলা শেষ।';
+
+  @override
+  String get difficultyLabel => 'প্লেটের কাঠিন্য';
+
+  @override
+  String get difficultyShort => 'প্লেট';
+
+  @override
+  String get difficultyAny => 'যেকোনো';
+
+  @override
+  String get difficultyEasy => 'সহজ';
+
+  @override
+  String get difficultyIntermediate => 'মাঝারি';
+
+  @override
+  String get difficultyHard => 'কঠিন';
+
+  @override
+  String get difficultyVeryHard => 'খুব কঠিন';
+
+  @override
+  String get difficultyHardest => 'চরম';
+
+  @override
+  String difficultyBonus(int bonus) {
+    String _temp0 = intl.Intl.pluralLogic(
+      bonus,
+      locale: localeName,
+      other: 'বোনাস +$bonus',
+      zero: 'কোনো বোনাস নেই',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String difficultyExhausted(String difficulty, String level) {
+    return '$level স্তরে সমাধানযোগ্য $difficulty কাঠিন্যের আর কোনো প্লেট নেই। অন্য কাঠিন্য বা স্তর বেছে নিন।';
+  }
+
+  @override
+  String get helpDifficultyTitle => 'প্লেটের কাঠিন্য';
+
+  @override
+  String get helpDifficulty =>
+      'স্তর ছাড়াও, যা ঠিক করে কোন অপারেটর চলবে, প্রতিটি প্লেটের একটি কাঠিন্য আছে, সমাধান খুঁজে পাওয়া কতটা কঠিন তার ভিত্তিতে: সহজ, মাঝারি, কঠিন, খুব কঠিন বা চরম। প্লেটের পাশের ব্যাজ তার কাঠিন্য দেখায়, আর এলোমেলো মোডে আপনি কোন কাঠিন্যের প্লেট আসবে তা বেছে নিতে পারেন। কঠিন প্লেটে বাড়তি পয়েন্ট মেলে: মাঝারি +1, কঠিন +2, খুব কঠিন +3 এবং চরম +5।';
 }

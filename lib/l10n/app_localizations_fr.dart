@@ -560,4 +560,51 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get helpModes =>
       'Aléatoire : plaques tirées parmi celles que vous n’avez pas encore résolues. Au choix : vous tapez la plaque que vous voulez résoudre. Aventure : commencez avec des pièces et les opérateurs de base, gagnez des pièces en résolvant, perdez-en en vous trompant ou en passant, et achetez des opérateurs avancés ; sans pièces, la partie est finie.';
+
+  @override
+  String get difficultyLabel => 'Difficulté de la plaque';
+
+  @override
+  String get difficultyShort => 'Plaque';
+
+  @override
+  String get difficultyAny => 'Toutes';
+
+  @override
+  String get difficultyEasy => 'Facile';
+
+  @override
+  String get difficultyIntermediate => 'Moyenne';
+
+  @override
+  String get difficultyHard => 'Difficile';
+
+  @override
+  String get difficultyVeryHard => 'Très difficile';
+
+  @override
+  String get difficultyHardest => 'Extrême';
+
+  @override
+  String difficultyBonus(int bonus) {
+    String _temp0 = intl.Intl.pluralLogic(
+      bonus,
+      locale: localeName,
+      other: '+$bonus de bonus',
+      zero: 'sans bonus',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String difficultyExhausted(String difficulty, String level) {
+    return 'Il n\'y a plus de plaques de difficulté $difficulty avec une solution au niveau $level. Choisissez une autre difficulté ou un autre niveau.';
+  }
+
+  @override
+  String get helpDifficultyTitle => 'Difficulté de la plaque';
+
+  @override
+  String get helpDifficulty =>
+      'En plus du niveau, qui définit les opérateurs autorisés, chaque plaque a une difficulté selon qu\'il est plus ou moins dur de trouver une solution : facile, moyenne, difficile, très difficile ou extrême. Le badge à côté de la plaque indique sa difficulté et, en mode aléatoire, vous pouvez choisir la difficulté des plaques tirées. Les plaques plus difficiles rapportent des points en plus : +1 moyenne, +2 difficile, +3 très difficile et +5 extrême.';
 }

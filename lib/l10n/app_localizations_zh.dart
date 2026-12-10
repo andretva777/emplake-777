@@ -34,7 +34,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get navSettings => '设置';
 
   @override
-  String get levelLabel => '难度';
+  String get levelLabel => '等级';
 
   @override
   String get levelEasy => '简单';
@@ -361,7 +361,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get helpSkip => '车牌太难？点击跳过可以看到一种可能的解法，并换一块车牌。已经解出的车牌不会再出现。';
 
   @override
-  String get helpLevelsTitle => '难度';
+  String get helpLevelsTitle => '等级';
 
   @override
   String get helpKeyboardTitle => '键盘';
@@ -539,4 +539,51 @@ class AppLocalizationsZh extends AppLocalizations {
   @override
   String get helpModes =>
       '随机：从你还没解出的车牌中抽取。指定：输入你想解的车牌。冒险：带着金币和基础运算符开始，答对赚金币，答错或跳过会损失金币，还可以购买进阶运算符；金币用完游戏就结束。';
+
+  @override
+  String get difficultyLabel => '车牌难度';
+
+  @override
+  String get difficultyShort => '车牌';
+
+  @override
+  String get difficultyAny => '任意';
+
+  @override
+  String get difficultyEasy => '简单';
+
+  @override
+  String get difficultyIntermediate => '中等';
+
+  @override
+  String get difficultyHard => '困难';
+
+  @override
+  String get difficultyVeryHard => '非常困难';
+
+  @override
+  String get difficultyHardest => '极难';
+
+  @override
+  String difficultyBonus(int bonus) {
+    String _temp0 = intl.Intl.pluralLogic(
+      bonus,
+      locale: localeName,
+      other: '奖励 +$bonus',
+      zero: '无奖励',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String difficultyExhausted(String difficulty, String level) {
+    return '在$level等级下，已没有难度为$difficulty且有解的车牌。请选择其他难度或等级。';
+  }
+
+  @override
+  String get helpDifficultyTitle => '车牌难度';
+
+  @override
+  String get helpDifficulty =>
+      '除了决定可用运算符的等级之外，每块车牌还有一个难度，取决于找到答案有多难：简单、中等、困难、非常困难或极难。车牌旁的徽章显示它的难度；在随机模式中，你可以选择抽到的车牌难度。越难的车牌加分越多：中等 +1，困难 +2，非常困难 +3，极难 +5。';
 }

@@ -551,4 +551,51 @@ class AppLocalizationsVi extends AppLocalizations {
   @override
   String get helpModes =>
       'Ngẫu nhiên: biển số được chọn từ những biển bạn chưa giải. Tự chọn: bạn gõ biển số muốn giải. Phiêu lưu: bắt đầu với xu và các phép toán cơ bản, giải đúng để kiếm xu, sai hoặc bỏ qua thì mất xu, và mua phép toán nâng cao; hết xu là thua.';
+
+  @override
+  String get difficultyLabel => 'Độ khó biển số';
+
+  @override
+  String get difficultyShort => 'Biển số';
+
+  @override
+  String get difficultyAny => 'Bất kỳ';
+
+  @override
+  String get difficultyEasy => 'Dễ';
+
+  @override
+  String get difficultyIntermediate => 'Trung bình';
+
+  @override
+  String get difficultyHard => 'Khó';
+
+  @override
+  String get difficultyVeryHard => 'Rất khó';
+
+  @override
+  String get difficultyHardest => 'Cực khó';
+
+  @override
+  String difficultyBonus(int bonus) {
+    String _temp0 = intl.Intl.pluralLogic(
+      bonus,
+      locale: localeName,
+      other: 'thưởng +$bonus',
+      zero: 'không thưởng',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String difficultyExhausted(String difficulty, String level) {
+    return 'Không còn biển số độ khó $difficulty nào có lời giải ở cấp độ $level. Hãy chọn độ khó hoặc cấp độ khác.';
+  }
+
+  @override
+  String get helpDifficultyTitle => 'Độ khó biển số';
+
+  @override
+  String get helpDifficulty =>
+      'Ngoài cấp độ (quy định các phép toán được dùng), mỗi biển số có một độ khó tùy theo mức khó tìm lời giải: dễ, trung bình, khó, rất khó hoặc cực khó. Huy hiệu cạnh biển số cho biết độ khó của nó, và ở chế độ ngẫu nhiên bạn có thể chọn độ khó của biển số được rút. Biển số khó hơn được thêm điểm: +1 trung bình, +2 khó, +3 rất khó và +5 cực khó.';
 }

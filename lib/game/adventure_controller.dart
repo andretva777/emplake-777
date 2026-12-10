@@ -469,7 +469,7 @@ class AdventureController extends Notifier<AdventureState>
 
   /// Grava a placa resolvida na nuvem, como nos outros modos, para que ela
   /// não seja sorteada de novo. Vale os pontos do nível mais difícil que
-  /// permite os operadores usados.
+  /// permite os operadores usados, mais o bônus da dificuldade da placa.
   void _recordSolved() {
     final plate = state.plate;
     if (plate == null || _wasSolved(plate)) return;
@@ -477,11 +477,13 @@ class AdventureController extends Notifier<AdventureState>
     final level = Level.hardestAllowing(
       state.pieces.whereType<OpPiece>().map((p) => p.tok),
     );
-    ref.read(gameProvider.notifier).addSolved(plate, level.points);
+    final game = ref.read(gameProvider.notifier);
+    final points = game.pointsFor(plate, level);
+    game.addSolved(plate, points);
     // Falha ao gravar não interrompe a aventura.
     ref
         .read(progressRepositoryProvider)
-        ?.markSolved(plate, level)
+        ?.markSolved(plate, level, points)
         .then((_) => ref.read(progressVersionProvider.notifier).bump())
         .ignore();
   }

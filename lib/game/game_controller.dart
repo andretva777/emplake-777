@@ -10,6 +10,7 @@ import '../data/progress_repository.dart';
 import 'expression.dart';
 import 'game_mode.dart';
 import 'line_editing.dart';
+import 'plate_difficulty.dart';
 import 'solver.dart';
 import 'tokens.dart';
 
@@ -63,6 +64,7 @@ enum PlateChoice { ok, invalid, unsolvable }
 class GameState {
   const GameState({
     this.level = Level.easy,
+    this.difficulty,
     this.plate,
     this.pieces = const [],
     this.caret = 0,
@@ -74,6 +76,9 @@ class GameState {
   });
 
   final Level level;
+
+  /// Dificuldade das placas sorteadas no modo aleatório (`null`: qualquer).
+  final PlateDifficulty? difficulty;
 
   /// Placa atual ("0427"), ou `null` enquanto nenhuma foi sorteada.
   final String? plate;
@@ -87,7 +92,8 @@ class GameState {
   /// A placa atual já foi resolvida (aguardando "Próxima placa").
   final bool solved;
 
-  /// Não há mais placas inéditas com solução neste nível.
+  /// Não há mais placas inéditas com solução neste nível (e, com filtro,
+  /// nesta dificuldade).
   final bool exhausted;
 
   final GameFeedback? feedback;
@@ -110,6 +116,7 @@ class GameState {
 
   GameState copyWith({
     Level? level,
+    PlateDifficulty? Function()? difficulty,
     String? Function()? plate,
     List<Piece>? pieces,
     int? caret,
@@ -122,6 +129,7 @@ class GameState {
     final line = pieces ?? this.pieces;
     return GameState(
       level: level ?? this.level,
+      difficulty: difficulty != null ? difficulty() : this.difficulty,
       plate: plate != null ? plate() : this.plate,
       pieces: line,
       // Linha nova sem cursor informado: o cursor volta ao início.
@@ -189,13 +197,18 @@ class GameController extends Notifier<GameState> implements LineEditor {
     try {
       final map = jsonDecode(raw) as Map<String, dynamic>;
       final level = Level.fromName(map['level'] as String?);
+      final difficulty =
+          PlateDifficulty.fromName(map['difficulty'] as String?);
       final plate = map['plate'] as String?;
-      if (plate == null || !isPlate(plate)) return GameState(level: level);
+      if (plate == null || !isPlate(plate)) {
+        return GameState(level: level, difficulty: difficulty);
+      }
       final pieces = decodeLine(map['pieces'] as String? ?? '', level, _id);
       final valid = lineMatchesPlate(pieces, plate);
       final line = valid ? pieces : initialLine(plate, _id);
       return GameState(
         level: level,
+        difficulty: difficulty,
         plate: plate,
         pieces: line,
         solved: valid && map['solved'] == true,
@@ -211,6 +224,7 @@ class GameController extends Notifier<GameState> implements LineEditor {
           _prefsKey,
           jsonEncode({
             'level': s.level.name,
+            'difficulty': s.difficulty?.name,
             'plate': s.plate,
             'pieces': encodeLine(s.pieces),
             'solved': s.solved,
@@ -246,20 +260,19 @@ class GameController extends Notifier<GameState> implements LineEditor {
     if (stale) _drawPlate();
   }
 
-  /// Sorteia uma placa que o usuário ainda não resolveu e que tenha solução
-  /// no nível atual.
+  PlateRanking get _ranking => ref.read(plateRankingProvider);
+
+  /// Pontos que a placa vale no nível [level] (o atual, se omitido): os do
+  /// nível mais o bônus da dificuldade da placa.
+  int pointsFor(String plate, [Level? level]) =>
+      (level ?? state.level).points + _ranking.difficultyOf(plate).bonus;
+
+  /// Sorteia uma placa que o usuário ainda não resolveu, que tenha solução
+  /// no nível atual e, com filtro, que seja da dificuldade escolhida.
   void _drawPlate() {
-    final solver = Solver(state.level);
-    String? chosen;
-    for (var attempt = 0; attempt < 400 && chosen == null; attempt++) {
-      final candidate = _random.nextInt(10000).toString().padLeft(4, '0');
-      if (candidate == state.plate) continue;
-      if (wasSolved(candidate)) continue;
-      // Depois de muitas tentativas, placas puladas voltam a valer.
-      if (attempt < 200 && _skippedPlates.contains(candidate)) continue;
-      if (!solver.isSolvable(digitsOf(candidate))) continue;
-      chosen = candidate;
-    }
+    final difficulty = state.difficulty;
+    final chosen =
+        difficulty == null ? _drawAny() : _drawWithDifficulty(difficulty);
     if (chosen == null) {
       _update(state.copyWith(
         plate: () => null,
@@ -277,6 +290,40 @@ class GameController extends Notifier<GameState> implements LineEditor {
       exhausted: false,
       feedback: () => null,
     ));
+  }
+
+  String? _drawAny() {
+    final solver = Solver(state.level);
+    for (var attempt = 0; attempt < 400; attempt++) {
+      final candidate = _random.nextInt(10000).toString().padLeft(4, '0');
+      if (candidate == state.plate) continue;
+      if (wasSolved(candidate)) continue;
+      // Depois de muitas tentativas, placas puladas voltam a valer.
+      if (attempt < 200 && _skippedPlates.contains(candidate)) continue;
+      if (!solver.isSolvable(digitsOf(candidate))) continue;
+      return candidate;
+    }
+    return null;
+  }
+
+  /// Percorre, em ordem aleatória, todas as placas da dificuldade (as
+  /// puladas por último) até achar uma com solução no nível atual. Algumas
+  /// combinações não têm nenhuma: no nível difícil, só há placas fáceis e
+  /// intermediárias.
+  String? _drawWithDifficulty(PlateDifficulty difficulty) {
+    final solver = Solver(state.level);
+    final fresh = <String>[];
+    final skipped = <String>[];
+    for (final plate in _ranking.platesOf(difficulty)) {
+      if (plate == state.plate || wasSolved(plate)) continue;
+      (_skippedPlates.contains(plate) ? skipped : fresh).add(plate);
+    }
+    fresh.shuffle(_random);
+    skipped.shuffle(_random);
+    for (final plate in [...fresh, ...skipped]) {
+      if (solver.isSolvable(digitsOf(plate))) return plate;
+    }
+    return null;
   }
 
   // ------------------------------------------------------------------- edição
@@ -390,21 +437,24 @@ class GameController extends Notifier<GameState> implements LineEditor {
       ));
       return;
     }
+    final points = pointsFor(plate, level);
     _solvedPlates?.add(plate);
     _solvedHere.add(plate);
-    _score += level.points;
+    _score += points;
     _update(state.copyWith(
       solved: true,
       score: _score,
-      feedback: () => FeedbackCorrect(level.points),
+      feedback: () => FeedbackCorrect(points),
     ));
     try {
-      await ref.read(progressRepositoryProvider)?.markSolved(plate, level);
+      await ref
+          .read(progressRepositoryProvider)
+          ?.markSolved(plate, level, points);
       ref.read(progressVersionProvider.notifier).bump();
     } catch (_) {
       if (state.plate == plate && state.solved) {
         _update(state.copyWith(
-          feedback: () => FeedbackCorrect(level.points, saveFailed: true),
+          feedback: () => FeedbackCorrect(points, saveFailed: true),
         ));
       }
     }
@@ -494,6 +544,22 @@ class GameController extends Notifier<GameState> implements LineEditor {
       changePlate();
     } else {
       state = state.copyWith(level: level);
+      _drawPlate();
+    }
+  }
+
+  /// Modo aleatório: escolhe a dificuldade das placas sorteadas (`null`:
+  /// qualquer). A placa atual fica se ainda servir.
+  void setDifficulty(PlateDifficulty? difficulty) {
+    if (difficulty == state.difficulty) return;
+    final plate = state.plate;
+    final keep = plate != null &&
+        !state.solved &&
+        (difficulty == null || _ranking.difficultyOf(plate) == difficulty);
+    if (keep || _specific) {
+      _update(state.copyWith(difficulty: () => difficulty));
+    } else {
+      state = state.copyWith(difficulty: () => difficulty);
       _drawPlate();
     }
   }

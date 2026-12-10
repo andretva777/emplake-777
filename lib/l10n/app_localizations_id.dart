@@ -561,4 +561,51 @@ class AppLocalizationsId extends AppLocalizations {
   @override
   String get helpModes =>
       'Acak: pelat diundi dari yang belum Anda selesaikan. Pilihan: Anda mengetik pelat yang ingin diselesaikan. Petualangan: mulai dengan koin dan operator dasar, dapatkan koin dengan menyelesaikan, kehilangan koin karena salah atau melewati, dan beli operator lanjutan; jika koin habis, permainan berakhir.';
+
+  @override
+  String get difficultyLabel => 'Kesulitan pelat';
+
+  @override
+  String get difficultyShort => 'Pelat';
+
+  @override
+  String get difficultyAny => 'Apa saja';
+
+  @override
+  String get difficultyEasy => 'Mudah';
+
+  @override
+  String get difficultyIntermediate => 'Sedang';
+
+  @override
+  String get difficultyHard => 'Sulit';
+
+  @override
+  String get difficultyVeryHard => 'Sangat sulit';
+
+  @override
+  String get difficultyHardest => 'Ekstrem';
+
+  @override
+  String difficultyBonus(int bonus) {
+    String _temp0 = intl.Intl.pluralLogic(
+      bonus,
+      locale: localeName,
+      other: 'bonus +$bonus',
+      zero: 'tanpa bonus',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String difficultyExhausted(String difficulty, String level) {
+    return 'Tidak ada lagi pelat dengan kesulitan $difficulty yang punya solusi di tingkat $level. Pilih kesulitan atau tingkat lain.';
+  }
+
+  @override
+  String get helpDifficultyTitle => 'Kesulitan pelat';
+
+  @override
+  String get helpDifficulty =>
+      'Selain tingkat, yang menentukan operasi yang boleh dipakai, setiap pelat punya kesulitan sesuai seberapa sulit mencari solusinya: mudah, sedang, sulit, sangat sulit, atau ekstrem. Lencana di samping pelat menunjukkan kesulitannya, dan di mode acak Anda bisa memilih kesulitan pelat yang diundi. Pelat yang lebih sulit bernilai poin tambahan: +1 sedang, +2 sulit, +3 sangat sulit, dan +5 ekstrem.';
 }

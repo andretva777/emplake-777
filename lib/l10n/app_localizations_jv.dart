@@ -560,4 +560,51 @@ class AppLocalizationsJv extends AppLocalizations {
   @override
   String get helpModes =>
       'Acak: plat dipilih saka sing durung sampeyan rampungake. Tartamtu: sampeyan ngetik plat sing arep dirampungake. Petualangan: miwiti karo koin lan operator dhasar, entuk koin kanthi ngrampungake, kelangan koin yen salah utawa ngliwati, lan tuku operator lanjut; yen koin entek, dolanan rampung.';
+
+  @override
+  String get difficultyLabel => 'Angèle plat';
+
+  @override
+  String get difficultyShort => 'Plat';
+
+  @override
+  String get difficultyAny => 'Apa waé';
+
+  @override
+  String get difficultyEasy => 'Gampang';
+
+  @override
+  String get difficultyIntermediate => 'Sedheng';
+
+  @override
+  String get difficultyHard => 'Angel';
+
+  @override
+  String get difficultyVeryHard => 'Angel banget';
+
+  @override
+  String get difficultyHardest => 'Ekstrem';
+
+  @override
+  String difficultyBonus(int bonus) {
+    String _temp0 = intl.Intl.pluralLogic(
+      bonus,
+      locale: localeName,
+      other: 'bonus +$bonus',
+      zero: 'tanpa bonus',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String difficultyExhausted(String difficulty, String level) {
+    return 'Ora ana manèh plat kanthi angèl $difficulty sing duwé solusi ing tingkat $level. Pilih angèl utawa tingkat liyané.';
+  }
+
+  @override
+  String get helpDifficultyTitle => 'Angèle plat';
+
+  @override
+  String get helpDifficulty =>
+      'Saliyané tingkat, sing nemtokaké operasi sing kena dienggo, saben plat duwé angèl miturut angèlé golèk solusiné: gampang, sedheng, angel, angel banget, utawa ekstrem. Lencana ing sandhingé plat nuduhaké angèlé, lan ing mode acak sampeyan bisa milih angèlé plat sing diundi. Plat sing luwih angel regané poin tambahan: +1 sedheng, +2 angel, +3 angel banget, lan +5 ekstrem.';
 }

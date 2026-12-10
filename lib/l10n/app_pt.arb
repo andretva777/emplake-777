@@ -185,5 +185,20 @@
   "adventureRestart": "Nova aventura",
   "statAdventureBest": "Recorde na aventura",
   "helpModesTitle": "Modos",
-  "helpModes": "Aleatório: placas sorteadas entre as que você ainda não resolveu. Específico: você digita a placa que quer resolver. Aventura: comece com moedas e os operadores básicos, ganhe moedas acertando, perca errando ou pulando e compre operadores avançados; se as moedas acabarem, fim de jogo."
+  "helpModes": "Aleatório: placas sorteadas entre as que você ainda não resolveu. Específico: você digita a placa que quer resolver. Aventura: comece com moedas e os operadores básicos, ganhe moedas acertando, perca errando ou pulando e compre operadores avançados; se as moedas acabarem, fim de jogo.",
+
+  "difficultyLabel": "Dificuldade da placa",
+  "difficultyShort": "Placa",
+  "difficultyAny": "Qualquer",
+  "difficultyEasy": "Fácil",
+  "difficultyIntermediate": "Intermediária",
+  "difficultyHard": "Difícil",
+  "difficultyVeryHard": "Muito difícil",
+  "difficultyHardest": "Extrema",
+  "difficultyBonus": "{bonus, plural, =0{sem bônus} other{+{bonus} de bônus}}",
+  "@difficultyBonus": {"placeholders": {"bonus": {"type": "int"}}},
+  "difficultyExhausted": "Não há mais placas de dificuldade {difficulty} com solução no nível {level}. Escolha outra dificuldade ou outro nível.",
+  "@difficultyExhausted": {"placeholders": {"difficulty": {"type": "String"}, "level": {"type": "String"}}},
+  "helpDifficultyTitle": "Dificuldade da placa",
+  "helpDifficulty": "Além do nível, que define os operadores permitidos, cada placa tem uma dificuldade, conforme o quanto é difícil achar uma solução: fácil, intermediária, difícil, muito difícil ou extrema. O selo ao lado da placa mostra a dificuldade dela e, no modo aleatório, você pode escolher a dificuldade das placas sorteadas. Placas mais difíceis valem pontos a mais: +1 intermediária, +2 difícil, +3 muito difícil e +5 extrema."
 }

@@ -561,4 +561,51 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get helpModes =>
       'Zufall: Kennzeichen werden aus denen gezogen, die du noch nicht gelöst hast. Gezielt: Du gibst das Kennzeichen ein, das du lösen willst. Abenteuer: Starte mit Münzen und den Grundoperatoren, verdiene Münzen durch Lösen, verliere welche durch Fehler oder Überspringen und kaufe fortgeschrittene Operatoren; gehen die Münzen aus, ist das Spiel vorbei.';
+
+  @override
+  String get difficultyLabel => 'Schwierigkeit des Kennzeichens';
+
+  @override
+  String get difficultyShort => 'Kennzeichen';
+
+  @override
+  String get difficultyAny => 'Beliebig';
+
+  @override
+  String get difficultyEasy => 'Leicht';
+
+  @override
+  String get difficultyIntermediate => 'Mittel';
+
+  @override
+  String get difficultyHard => 'Schwer';
+
+  @override
+  String get difficultyVeryHard => 'Sehr schwer';
+
+  @override
+  String get difficultyHardest => 'Extrem';
+
+  @override
+  String difficultyBonus(int bonus) {
+    String _temp0 = intl.Intl.pluralLogic(
+      bonus,
+      locale: localeName,
+      other: '+$bonus Bonus',
+      zero: 'kein Bonus',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String difficultyExhausted(String difficulty, String level) {
+    return 'Es gibt keine weiteren Kennzeichen der Schwierigkeit $difficulty mit Lösung auf der Stufe $level. Wähle eine andere Schwierigkeit oder Stufe.';
+  }
+
+  @override
+  String get helpDifficultyTitle => 'Schwierigkeit des Kennzeichens';
+
+  @override
+  String get helpDifficulty =>
+      'Neben der Stufe, die die erlaubten Operatoren festlegt, hat jedes Kennzeichen eine Schwierigkeit, je nachdem, wie schwer eine Lösung zu finden ist: leicht, mittel, schwer, sehr schwer oder extrem. Das Abzeichen neben dem Kennzeichen zeigt seine Schwierigkeit, und im Zufallsmodus kannst du die Schwierigkeit der gezogenen Kennzeichen wählen. Schwerere Kennzeichen bringen Extrapunkte: +1 mittel, +2 schwer, +3 sehr schwer und +5 extrem.';
 }

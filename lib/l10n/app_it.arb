@@ -167,5 +167,18 @@
   "adventureRestart": "Nuova avventura",
   "statAdventureBest": "Record in avventura",
   "helpModesTitle": "Modalità",
-  "helpModes": "Casuale: targhe estratte tra quelle che non hai ancora risolto. A scelta: digiti la targa che vuoi risolvere. Avventura: inizia con monete e gli operatori di base, guadagna monete risolvendo, perdine sbagliando o saltando e compra operatori avanzati; se finisci le monete, la partita è finita."
+  "helpModes": "Casuale: targhe estratte tra quelle che non hai ancora risolto. A scelta: digiti la targa che vuoi risolvere. Avventura: inizia con monete e gli operatori di base, guadagna monete risolvendo, perdine sbagliando o saltando e compra operatori avanzati; se finisci le monete, la partita è finita.",
+
+  "difficultyLabel": "Difficoltà della targa",
+  "difficultyShort": "Targa",
+  "difficultyAny": "Qualsiasi",
+  "difficultyEasy": "Facile",
+  "difficultyIntermediate": "Media",
+  "difficultyHard": "Difficile",
+  "difficultyVeryHard": "Molto difficile",
+  "difficultyHardest": "Estrema",
+  "difficultyBonus": "{bonus, plural, =0{nessun bonus} other{+{bonus} di bonus}}",
+  "difficultyExhausted": "Non ci sono altre targhe di difficoltà {difficulty} con soluzione al livello {level}. Scegli un’altra difficoltà o un altro livello.",
+  "helpDifficultyTitle": "Difficoltà della targa",
+  "helpDifficulty": "Oltre al livello, che stabilisce gli operatori consentiti, ogni targa ha una difficoltà in base a quanto è difficile trovare una soluzione: facile, media, difficile, molto difficile o estrema. Il badge accanto alla targa ne mostra la difficoltà e, nella modalità casuale, puoi scegliere la difficoltà delle targhe estratte. Le targhe più difficili valgono punti extra: +1 media, +2 difficile, +3 molto difficile e +5 estrema."
 }

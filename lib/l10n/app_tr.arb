@@ -167,5 +167,18 @@
   "adventureRestart": "Yeni macera",
   "statAdventureBest": "Macera rekoru",
   "helpModesTitle": "Modlar",
-  "helpModes": "Rastgele: plakalar henüz çözmediklerin arasından çekilir. Seçmeli: çözmek istediğin plakayı yazarsın. Macera: jetonlar ve temel operatörlerle başla, çözerek jeton kazan, hata yapınca ya da atlayınca kaybet ve ileri operatörler satın al; jetonların biterse oyun biter."
+  "helpModes": "Rastgele: plakalar henüz çözmediklerin arasından çekilir. Seçmeli: çözmek istediğin plakayı yazarsın. Macera: jetonlar ve temel operatörlerle başla, çözerek jeton kazan, hata yapınca ya da atlayınca kaybet ve ileri operatörler satın al; jetonların biterse oyun biter.",
+
+  "difficultyLabel": "Plaka zorluğu",
+  "difficultyShort": "Plaka",
+  "difficultyAny": "Herhangi",
+  "difficultyEasy": "Kolay",
+  "difficultyIntermediate": "Orta",
+  "difficultyHard": "Zor",
+  "difficultyVeryHard": "Çok zor",
+  "difficultyHardest": "Aşırı zor",
+  "difficultyBonus": "{bonus, plural, =0{bonus yok} other{+{bonus} bonus}}",
+  "difficultyExhausted": "{level} seviyesinde çözümü olan {difficulty} zorlukta başka plaka kalmadı. Başka bir zorluk ya da seviye seç.",
+  "helpDifficultyTitle": "Plaka zorluğu",
+  "helpDifficulty": "İzin verilen işlemleri belirleyen seviyenin yanı sıra, her plakanın çözüm bulmanın ne kadar zor olduğuna göre bir zorluğu vardır: kolay, orta, zor, çok zor ya da aşırı zor. Plakanın yanındaki rozet zorluğunu gösterir; rastgele modda çekilecek plakaların zorluğunu seçebilirsin. Daha zor plakalar ek puan getirir: orta +1, zor +2, çok zor +3 ve aşırı zor +5."
 }

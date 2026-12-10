@@ -557,4 +557,51 @@ class AppLocalizationsHi extends AppLocalizations {
   @override
   String get helpModes =>
       'यादृच्छिक: प्लेटें उनमें से निकाली जाती हैं जो आपने अभी हल नहीं कीं। चुनी हुई: आप वह प्लेट टाइप करते हैं जिसे हल करना है। रोमांच: सिक्कों और बुनियादी संक्रियाओं से शुरू करें, हल करके सिक्के कमाएँ, गलती या छोड़ने पर खोएँ और उन्नत संक्रियाएँ खरीदें; सिक्के खत्म तो खेल खत्म।';
+
+  @override
+  String get difficultyLabel => 'प्लेट की कठिनाई';
+
+  @override
+  String get difficultyShort => 'प्लेट';
+
+  @override
+  String get difficultyAny => 'कोई भी';
+
+  @override
+  String get difficultyEasy => 'आसान';
+
+  @override
+  String get difficultyIntermediate => 'मध्यम';
+
+  @override
+  String get difficultyHard => 'कठिन';
+
+  @override
+  String get difficultyVeryHard => 'बहुत कठिन';
+
+  @override
+  String get difficultyHardest => 'चरम';
+
+  @override
+  String difficultyBonus(int bonus) {
+    String _temp0 = intl.Intl.pluralLogic(
+      bonus,
+      locale: localeName,
+      other: 'बोनस +$bonus',
+      zero: 'कोई बोनस नहीं',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String difficultyExhausted(String difficulty, String level) {
+    return '$level स्तर पर हल वाली $difficulty कठिनाई की और प्लेटें नहीं हैं। कोई दूसरी कठिनाई या स्तर चुनें।';
+  }
+
+  @override
+  String get helpDifficultyTitle => 'प्लेट की कठिनाई';
+
+  @override
+  String get helpDifficulty =>
+      'स्तर के अलावा, जो तय करता है कि कौन-सी संक्रियाएँ चलेंगी, हर प्लेट की एक कठिनाई होती है कि उसका हल ढूँढना कितना मुश्किल है: आसान, मध्यम, कठिन, बहुत कठिन या चरम। प्लेट के पास का बैज उसकी कठिनाई दिखाता है, और यादृच्छिक मोड में आप निकलने वाली प्लेटों की कठिनाई चुन सकते हैं। कठिन प्लेटों पर अतिरिक्त अंक मिलते हैं: मध्यम +1, कठिन +2, बहुत कठिन +3 और चरम +5।';
 }

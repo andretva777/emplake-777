@@ -44,7 +44,9 @@ class RankEntry {
 /// uma implementação em memória nos testes.
 abstract class ProgressRepository {
   Future<UserProgress> fetchProgress();
-  Future<void> markSolved(String plate, Level level);
+  /// Grava a placa resolvida no [level] e soma [points] à pontuação (os
+  /// pontos do nível mais o bônus da dificuldade da placa).
+  Future<void> markSolved(String plate, Level level, int points);
   Future<void> markSkipped(String plate);
 
   /// Grava o recorde da aventura (o chamador garante que é maior que o atual).
@@ -97,9 +99,10 @@ class FirestoreProgressRepository implements ProgressRepository {
   }
 
   @override
-  Future<void> markSolved(String plate, Level level) => _doc.set({
+  Future<void> markSolved(String plate, Level level, int points) =>
+      _doc.set({
         'name': _publicName,
-        'score': FieldValue.increment(level.points),
+        'score': FieldValue.increment(points),
         'solvedCount': FieldValue.increment(1),
         'solved': {plate: level.name},
         'updatedAt': FieldValue.serverTimestamp(),

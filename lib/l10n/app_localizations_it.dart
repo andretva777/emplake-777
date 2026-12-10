@@ -559,4 +559,51 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String get helpModes =>
       'Casuale: targhe estratte tra quelle che non hai ancora risolto. A scelta: digiti la targa che vuoi risolvere. Avventura: inizia con monete e gli operatori di base, guadagna monete risolvendo, perdine sbagliando o saltando e compra operatori avanzati; se finisci le monete, la partita è finita.';
+
+  @override
+  String get difficultyLabel => 'Difficoltà della targa';
+
+  @override
+  String get difficultyShort => 'Targa';
+
+  @override
+  String get difficultyAny => 'Qualsiasi';
+
+  @override
+  String get difficultyEasy => 'Facile';
+
+  @override
+  String get difficultyIntermediate => 'Media';
+
+  @override
+  String get difficultyHard => 'Difficile';
+
+  @override
+  String get difficultyVeryHard => 'Molto difficile';
+
+  @override
+  String get difficultyHardest => 'Estrema';
+
+  @override
+  String difficultyBonus(int bonus) {
+    String _temp0 = intl.Intl.pluralLogic(
+      bonus,
+      locale: localeName,
+      other: '+$bonus di bonus',
+      zero: 'nessun bonus',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String difficultyExhausted(String difficulty, String level) {
+    return 'Non ci sono altre targhe di difficoltà $difficulty con soluzione al livello $level. Scegli un’altra difficoltà o un altro livello.';
+  }
+
+  @override
+  String get helpDifficultyTitle => 'Difficoltà della targa';
+
+  @override
+  String get helpDifficulty =>
+      'Oltre al livello, che stabilisce gli operatori consentiti, ogni targa ha una difficoltà in base a quanto è difficile trovare una soluzione: facile, media, difficile, molto difficile o estrema. Il badge accanto alla targa ne mostra la difficoltà e, nella modalità casuale, puoi scegliere la difficoltà delle targhe estratte. Le targhe più difficili valgono punti extra: +1 media, +2 difficile, +3 molto difficile e +5 estrema.';
 }

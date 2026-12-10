@@ -559,4 +559,51 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get helpModes =>
       'Random: plates drawn among the ones you have not solved yet. Specific: you type the plate you want to solve. Adventure: start with coins and the basic operators, earn coins by solving, lose them by making mistakes or skipping, and buy advanced operators; if you run out of coins, it is game over.';
+
+  @override
+  String get difficultyLabel => 'Plate difficulty';
+
+  @override
+  String get difficultyShort => 'Plate';
+
+  @override
+  String get difficultyAny => 'Any';
+
+  @override
+  String get difficultyEasy => 'Easy';
+
+  @override
+  String get difficultyIntermediate => 'Medium';
+
+  @override
+  String get difficultyHard => 'Hard';
+
+  @override
+  String get difficultyVeryHard => 'Very hard';
+
+  @override
+  String get difficultyHardest => 'Extreme';
+
+  @override
+  String difficultyBonus(int bonus) {
+    String _temp0 = intl.Intl.pluralLogic(
+      bonus,
+      locale: localeName,
+      other: '+$bonus bonus',
+      zero: 'no bonus',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String difficultyExhausted(String difficulty, String level) {
+    return 'There are no more plates of difficulty $difficulty with a solution at the $level level. Choose another difficulty or level.';
+  }
+
+  @override
+  String get helpDifficultyTitle => 'Plate difficulty';
+
+  @override
+  String get helpDifficulty =>
+      'Besides the level, which sets the allowed operators, each plate has a difficulty based on how hard it is to find a solution: easy, medium, hard, very hard or extreme. The badge next to the plate shows its difficulty, and in random mode you can choose the difficulty of the plates you get. Harder plates are worth extra points: +1 medium, +2 hard, +3 very hard and +5 extreme.';
 }

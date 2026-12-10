@@ -542,4 +542,51 @@ class AppLocalizationsJa extends AppLocalizations {
   @override
   String get helpModes =>
       'ランダム：まだ解いていないプレートから選ばれます。指定：解きたいプレートを入力します。アドベンチャー：コインと基本の演算子で始め、解くとコインが増え、間違いやスキップで減ります。上級の演算子も買えます。コインがなくなるとゲームオーバーです。';
+
+  @override
+  String get difficultyLabel => 'プレートの難易度';
+
+  @override
+  String get difficultyShort => 'プレート';
+
+  @override
+  String get difficultyAny => 'すべて';
+
+  @override
+  String get difficultyEasy => 'やさしい';
+
+  @override
+  String get difficultyIntermediate => 'ふつう';
+
+  @override
+  String get difficultyHard => 'むずかしい';
+
+  @override
+  String get difficultyVeryHard => 'とてもむずかしい';
+
+  @override
+  String get difficultyHardest => '最難関';
+
+  @override
+  String difficultyBonus(int bonus) {
+    String _temp0 = intl.Intl.pluralLogic(
+      bonus,
+      locale: localeName,
+      other: 'ボーナス +$bonus',
+      zero: 'ボーナスなし',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String difficultyExhausted(String difficulty, String level) {
+    return '$levelレベルで解ける難易度「$difficulty」のプレートはもうありません。別の難易度かレベルを選んでください。';
+  }
+
+  @override
+  String get helpDifficultyTitle => 'プレートの難易度';
+
+  @override
+  String get helpDifficulty =>
+      '使える演算子を決めるレベルとは別に、各プレートには答えの見つけにくさに応じた難易度があります：やさしい、ふつう、むずかしい、とてもむずかしい、最難関。プレートの横のバッジが難易度を示し、ランダムモードでは出てくるプレートの難易度を選べます。難しいプレートほどボーナス点がもらえます：ふつう +1、むずかしい +2、とてもむずかしい +3、最難関 +5。';
 }
